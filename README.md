@@ -33,6 +33,10 @@ The GUI ships with 25 OT/ICS/IoT assets and 18 findings, no API or backend requi
 
 Open `docs/index.html` in any modern browser or visit the GitHub Pages deployment.
 
+### Demo data
+
+In Demo Mode the dashboard shows hardcoded sample results that only show how the tool works. Every brand, domain and organisation in them is fictional.
+
 ## Quick Start
 
 ### Option 1: Static GUI (no backend)

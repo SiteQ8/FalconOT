@@ -18,10 +18,12 @@
   const I18N = {
     en: { assets:"Assets", topology:"Topology", findings:"Findings", actions:"Actions",
           refresh:"Refresh", planScan:"Plan safe scan", name:"Name", ip:"IP Address", type:"Type",
-          purdue:"Purdue", ports:"Ports", tags:"Tags", planner:"Scan Planner", settings:"Settings" },
+          purdue:"Purdue", ports:"Ports", tags:"Tags", planner:"Scan Planner", settings:"Settings",
+          demoNote:"Demo data: in Demo Mode the results shown here are hardcoded samples that only show how the tool works, and every brand, domain and organisation in them is fictional. Use Live API reads from your own backend instead." },
     ar: { assets:"الأصول", topology:"الخريطة", findings:"الملاحظات", actions:"الإجراءات",
           refresh:"تحديث", planScan:"خطة فحص آمن", name:"الاسم", ip:"عنوان IP", type:"النوع",
-          purdue:"المستوى", ports:"المنافذ", tags:"الوسوم", planner:"مُخطِّط الفحص", settings:"الإعدادات" }
+          purdue:"المستوى", ports:"المنافذ", tags:"الوسوم", planner:"مُخطِّط الفحص", settings:"الإعدادات",
+          demoNote:"بيانات تجريبية: في الوضع التجريبي تكون النتائج المعروضة هنا عينات ثابتة مضمّنة في الشيفرة لتوضيح طريقة عمل الأداة فقط، وكل العلامات التجارية والنطاقات والجهات الواردة فيها وهمية، أما خيار Use Live API فيقرأ من الخادم الخاص بك." }
   };
 
   function t(k){ return (I18N[state.lang] && I18N[state.lang][k]) || k; }
