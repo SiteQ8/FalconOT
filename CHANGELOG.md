@@ -1,69 +1,26 @@
 # Changelog
 
-All notable changes to FalconOT will be documented in this file.
+## Unreleased
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+- The service starts. Its imports and its paths were wrong, so it could not run on its own or in Docker.
+- It reads your own `data/assets.json` and `data/findings.json` when they are there. Until now it only had the demo files.
+- The allow list in `config.yaml` is kept. A plan or a Shodan question about anything outside it is refused. It used to be written in the settings and read by nothing.
+- The gentle plan finishes its connections, opens one at a time and asks for no versions. Its pauses now fit in the time nmap gives a host. Before this, nmap would have dropped every host half way.
+- Version probes are only for servers at level 3 and above. The page no longer offers a plan with nmap scripts.
+- Three protocol probes that nothing used are gone, and `pymodbus` and `python-nmap` with them. The BACnet one always answered that it had found no device.
+- Only the page on localhost:8080 may call the service from a browser. It used to answer any site that was open.
+- The page opens on the plant, in English and Arabic, and works on a phone. The sign in it had was only a picture of one.
+- The sample is a made up district cooling plant in place of random devices.
+- An About page, a notice on the first visit and a tour.
 
-## [2.0.0] - 2026-03-08
+## 2.0.0, 8 March 2026
 
-### Added
-- **Login page** with demo credentials displayed (`FalconOT-Demo01` / `FalconOT`)
-- **Password visibility toggle** on login form
-- **Severity distribution chart** (bar chart on Overview dashboard)
-- **Assets by type chart** (bar chart on Overview dashboard)
-- **CSV export** for asset inventory
-- **Executive summary report** generator
-- **Reports** section in sidebar navigation
-- **Critical severity** level for findings
-- **Scan profiles** — Safe (ICS-friendly), Quick Discovery, Deep Audit
-- **Max targets** selector in Scan Planner
-- Enhanced topology visualization with colored zone indicators
-- Sortable asset table with column sort indicators
-- Asset count display in inventory view
-- Session user display in Settings
-- Sign Out button in header and Settings
-- `.gitignore` — comprehensive Python/Docker/IDE ignore rules
-- `CODEOWNERS` — code ownership for review automation
-- `CODE_OF_CONDUCT.md` — Contributor Covenant v2.1 with ICS/OT-specific standards
-- `CONTRIBUTING.md` — full contributor guide with setup, standards, and PR process
-- `SUPPORT.md` — support channels and self-help guide
-- `CHANGELOG.md` — version history (this file)
-- `.github/dependabot.yml` — automated dependency updates for pip and GitHub Actions
-- `.github/workflows/security.yml` — CodeQL analysis and dependency review
-- `.github/ISSUE_TEMPLATE/bug_report.md` — structured bug report template
-- `.github/ISSUE_TEMPLATE/feature_request.md` — feature request template
-- `.github/ISSUE_TEMPLATE/security_vulnerability.md` — security report redirect template
-- `.github/PULL_REQUEST_TEMPLATE.md` — PR checklist template
+- Charts of weaknesses by severity and of devices by type, a sortable list of devices, CSV export and a summary report.
+- Scan profiles in the planner.
+- A critical severity, and 18 sample weaknesses.
 
-### Changed
-- **UI completely redesigned** — dark login screen, improved dashboard layout
-- Expanded demo findings dataset (15 → 18 findings, including critical severity)
-- KPI grid now shows 5 cards (Total, Critical, High, Medium, Low)
-- Findings list now sorted by severity (critical first)
-- Finding cards redesigned with colored left border and severity badges
-- Improved topology canvas rendering with zone colors and circular nodes
-- `SECURITY.md` expanded with supported versions, scope, and response timelines
-- Footer updated to show v2.0.0
+## 1.0.0, 8 March 2026
 
-### Security
-- Login gate prevents unauthenticated access to dashboard
-- No credentials stored in localStorage (session-only)
-
-## [1.0.0] - 2026-03-08
-
-### Added
-- Desktop Web GUI with embedded demo data (GitHub Pages-ready)
-- FastAPI REST API with asset inventory and findings endpoints
-- Network topology visualization using Purdue Model levels
-- OT/ICS/IoT asset discovery via Nmap and Shodan
-- Protocol probes: Modbus TCP, BACnet, MQTT
-- Scan Planner with safe defaults for ICS networks
-- Bilingual UI (English / Arabic)
-- Docker Compose deployment (API + UI containers)
-- Demo datasets: 25 assets, 15 findings
-- Apache-2.0 license
-- CI workflow for Python compilation and docs validation
-
-[2.0.0]: https://github.com/SiteQ8/FalconOT/compare/v1.0.0...v2.0.0
-[1.0.0]: https://github.com/SiteQ8/FalconOT/releases/tag/v1.0.0
+- A page with a sample plant drawn by Purdue level, in English with some Arabic.
+- A FastAPI service for the devices and their weaknesses, a planner that writes an nmap command, and a Shodan search.
+- Docker Compose for both.

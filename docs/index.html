@@ -1,196 +1,182 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FalconOT — IoT / ICS / OT Security Toolkit</title>
-  <link rel="stylesheet" href="./styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FalconOT</title>
+<meta name="description" content="A list of a plant's devices by Purdue level, what is weak on each one, and a slow scan plan that is written down and never run by the tool.">
+<meta name="author" content="Ali AlEnezi">
+<link rel="canonical" href="https://siteq8.github.io/FalconOT/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FalconOT: know your devices before you scan them">
+<meta property="og:description" content="A list of a plant's devices by Purdue level, what is weak on each one, and a slow scan plan that is written down and never run by the tool.">
+<meta property="og:url" content="https://siteq8.github.io/FalconOT/">
+<link rel="icon" type="image/svg+xml" href="about/mark.svg">
+<link rel="stylesheet" href="styles.css">
+<meta property="og:image" content="https://siteq8.github.io/FalconOT/about/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
+<a class="skip" href="#main"><span data-l="ar" lang="ar">إلى المحتوى</span><span data-l="en" lang="en">Skip to the content</span></a>
 
-  <!-- ========== LOGIN SCREEN ========== -->
-  <div id="login-screen" class="login-screen">
-    <div class="login-card">
-      <div class="login-logo">
-        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-          <circle cx="24" cy="24" r="23" stroke="#1d4ed8" stroke-width="2"/>
-          <path d="M24 8 L38 20 L34 20 L34 36 L14 36 L14 20 L10 20 Z" fill="#1d4ed8" opacity="0.15" stroke="#1d4ed8" stroke-width="1.5"/>
-          <circle cx="24" cy="24" r="5" fill="#1d4ed8"/>
-          <path d="M24 19 V14 M24 29 V34 M19 24 H14 M29 24 H34" stroke="#1d4ed8" stroke-width="1.5"/>
-        </svg>
-        <h1>FalconOT</h1>
-        <p class="login-subtitle">IoT / ICS / OT Self-Security Toolkit</p>
+<div class="top">
+  <header class="wrap bar">
+    <a class="brand" href="./"><img src="about/mark.svg" width="44" height="44" alt=""><bdi>FalconOT</bdi></a>
+    <nav class="links" aria-label="Main">
+      <a href="#weak"><span data-l="ar" lang="ar">نقاط الضعف</span><span data-l="en" lang="en">Weaknesses</span></a>
+      <a href="#plan"><span data-l="ar" lang="ar">خطة الفحص</span><span data-l="en" lang="en">Scan plan</span></a>
+      <a href="#devices"><span data-l="ar" lang="ar">الأجهزة</span><span data-l="en" lang="en">Devices</span></a>
+      <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الأداة</span><span data-l="en" lang="en">About</span></a>
+      <a href="https://github.com/SiteQ8/FalconOT">GitHub</a>
+      <button type="button" class="sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+      <button type="button" id="lang"><span data-l="ar" lang="en">English</span><span data-l="en" lang="ar">العربية</span></button>
+    </nav>
+  </header>
+  <div class="wrap intro">
+    <h1><span data-l="ar" lang="ar">اعرف أجهزتك قبل أن تفحصها</span><span data-l="en" lang="en">Know your devices before you scan them</span></h1>
+    <p>
+      <span data-l="ar" lang="ar">يجمع FalconOT أجهزة المصنع في قائمة واحدة مرتبة بمستوياتها، ويبين نقاط الضعف في كل جهاز، ويكتب لك خطة فحص بطيئة تراجعها وتعتمدها، ولا يشغلها بنفسه.</span>
+      <span data-l="en" lang="en">FalconOT puts the devices of a plant in one list, level by level, and shows what is weak on each. It writes a slow scan plan for you to read and approve, and never runs it.</span>
+    </p>
+  </div>
+</div>
+
+<main id="main">
+  <section class="wrap plant" id="plant">
+    <div class="board" id="board"></div>
+    <aside class="card" id="card" aria-live="polite"></aside>
+    <p class="note" id="note"></p>
+    <label class="tick own" id="own-row" hidden><input type="checkbox" id="own"><span><span data-l="ar" lang="ar">اقرأ أجهزتي من الخدمة على المنفذ 8000</span><span data-l="en" lang="en">Read my own devices from the service on port 8000</span></span></label>
+  </section>
+
+  <section class="wrap part" id="weak">
+    <div class="headed">
+      <h2><span data-l="ar" lang="ar">نقاط الضعف، والأخطر أولا</span><span data-l="en" lang="en">What is weak, worst first</span></h2>
+      <div class="picks" id="picks" role="group" aria-label="Severity"></div>
+    </div>
+    <table class="rows" id="weak-table"></table>
+  </section>
+
+  <section class="plan" id="plan">
+    <div class="wrap">
+      <div>
+        <h2><span data-l="ar" lang="ar">اكتب الفحص قبل أن تشغله</span><span data-l="en" lang="en">Write the scan down first</span></h2>
+        <p class="lead">
+          <span data-l="ar" lang="ar">سبق أن أوقف الفحص وحدات تحكم، فاختر ما يشمله واقرأ الأمر، ثم شغله بنفسك بعد أن توافق غرفة التحكم على الموعد.</span>
+          <span data-l="en" lang="en">Scans have stopped controllers before. Choose what to include, read the command, and run it yourself once the control room has agreed to the hour.</span>
+        </p>
+        <fieldset id="how">
+          <legend><span data-l="ar" lang="ar">طريقة الفحص</span><span data-l="en" lang="en">How</span></legend>
+          <label class="tick"><input type="radio" name="how" value="gentle" checked><span><b><span data-l="ar" lang="ar">هادئ</span><span data-l="en" lang="en">Gentle</span></b><small><span data-l="ar" lang="ar">يفتح اتصالا واحدا في كل مرة ويكمله ثم ينتظر قبل التالي، ولا يسأل أي خدمة عن إصدارها.</span><span data-l="en" lang="en">Opens one connection at a time, finishes it and waits before the next. Asks no service for its version.</span></small></span></label>
+          <label class="tick"><input type="radio" name="how" value="versions"><span><b><span data-l="ar" lang="ar">مع الإصدارات</span><span data-l="en" lang="en">With versions</span></b><small><span data-l="ar" lang="ar">يسأل كل خدمة عن إصدارها، وهو للخوادم في المستوى 3 وما فوقه فقط.</span><span data-l="en" lang="en">Asks each service for its version. Only for the servers at level 3 and above.</span></small></span></label>
+        </fieldset>
+        <fieldset id="levels">
+          <legend><span data-l="ar" lang="ar">المستويات</span><span data-l="en" lang="en">Levels</span></legend>
+          <div class="levels" id="level-ticks"></div>
+        </fieldset>
       </div>
-
-      <div class="login-form">
-        <div class="form-group">
-          <label for="loginUser">Username</label>
-          <input id="loginUser" type="text" placeholder="Enter username" autocomplete="off" />
-        </div>
-        <div class="form-group">
-          <label for="loginPass">Password</label>
-          <div class="password-wrap">
-            <input id="loginPass" type="password" placeholder="Enter password" />
-            <button id="togglePass" type="button" class="eye-btn" title="Show password">&#128065;</button>
-          </div>
-        </div>
-        <div id="loginError" class="login-error hidden"></div>
-        <button id="loginBtn" class="login-btn">Sign In</button>
-      </div>
-
-      <div class="demo-creds">
-        <div class="demo-creds-title">Demo Credentials</div>
-        <table class="demo-table">
-          <tr><td class="cred-label">Username</td><td class="cred-value"><code>FalconOT-Demo01</code></td></tr>
-          <tr><td class="cred-label">Password</td><td class="cred-value"><code>FalconOT</code></td></tr>
-        </table>
-      </div>
-
-      <div class="login-footer">
-        <small>Built in Kuwait by <a href="https://github.com/SiteQ8" target="_blank">@SiteQ8</a> &mdash; Apache-2.0</small>
+      <div class="paper">
+        <h3><span data-l="ar" lang="ar">الأمر</span><span data-l="en" lang="en">The command</span></h3>
+        <pre id="command" dir="ltr" tabindex="0"></pre>
+        <p id="facts" aria-live="polite"></p>
+        <p><button type="button" class="btn" id="copy"></button></p>
+        <p class="small">
+          <span data-l="ar" lang="ar">أكثر 100 منفذ شيوعا عند nmap لا تضم معظم المنافذ الصناعية مثل 502 و102، فلا تضف منفذا منها إلا بموافقة مورد الجهاز.</span>
+          <span data-l="en" lang="en">The 100 most common ports of nmap leave out most industrial ones, such as 502 and 102. Add one of those only when the vendor of the device agrees.</span>
+        </p>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ========== MAIN APP (hidden until login) ========== -->
-  <div id="app" class="container hidden">
-    <header class="topbar">
-      <div class="brand">
-        <h1>FalconOT</h1>
-        <div class="subtitle">Desktop-only IoT / ICS / OT Self-Security &bull; Demo Mode</div>
-      </div>
-      <div class="controls">
-        <label class="switch">
-          <input id="apiToggle" type="checkbox" />
-          <span>Use Live API</span>
-        </label>
-        <div class="lang">
-          <button data-lang="en">EN</button>
-          <button data-lang="ar">AR</button>
-        </div>
-        <button id="logoutBtn" class="logout-btn" title="Sign out">Sign Out</button>
-      </div>
-    </header>
-
-    <div class="layout">
-      <nav class="sidebar">
-        <ul>
-          <li class="active" data-view="overview">Overview</li>
-          <li data-view="inventory">Inventory</li>
-          <li data-view="findings">Findings</li>
-          <li data-view="planner">Scan Planner</li>
-          <li data-view="reports">Reports</li>
-          <li data-view="settings">Settings</li>
-        </ul>
-      </nav>
-
-      <main class="content">
-        <p class="demo-note" data-i18n="demoNote" style="margin:0;padding:8px 12px;border:1px solid var(--border);border-inline-start:3px solid var(--accent);background:var(--panel);border-radius:8px;font-size:13px;line-height:1.5;color:var(--muted)">Demo data: in Demo Mode the results shown here are hardcoded samples that only show how the tool works, and every brand, domain and organisation in them is fictional. Use Live API reads from your own backend instead.</p>
-        <!-- Overview -->
-        <section class="view" id="view-overview">
-          <div id="kpis" class="kpi-grid"></div>
-          <div class="charts-row">
-            <div class="panel half">
-              <h2>Severity Distribution</h2>
-              <canvas id="sevChart" height="200" aria-label="Severity Chart"></canvas>
-            </div>
-            <div class="panel half">
-              <h2>Assets by Type</h2>
-              <canvas id="typeChart" height="200" aria-label="Asset Type Chart"></canvas>
-            </div>
-          </div>
-          <div class="panel">
-            <h2 data-i18n="topology">Topology</h2>
-            <canvas id="graph" width="920" height="320" aria-label="Network Graph"></canvas>
-          </div>
-        </section>
-
-        <!-- Inventory -->
-        <section class="view hidden" id="view-inventory">
-          <div class="panel">
-            <div class="panel-head">
-              <h2 data-i18n="assets">Assets</h2>
-              <div class="panel-actions">
-                <input id="searchInput" placeholder="Search assets..." />
-                <button id="exportCsvBtn" class="btn-sm">Export CSV</button>
-              </div>
-            </div>
-            <div id="asset-table"></div>
-            <div class="table-meta">
-              <span id="assetCount"></span>
-            </div>
-          </div>
-        </section>
-
-        <!-- Findings -->
-        <section class="view hidden" id="view-findings">
-          <div class="panel">
-            <div class="panel-head">
-              <h2 data-i18n="findings">Findings</h2>
-              <select id="sevFilter">
-                <option value="">All severities</option>
-                <option value="critical">Critical</option>
-                <option value="high">High</option>
-                <option value="medium">Medium</option>
-                <option value="low">Low</option>
-              </select>
-            </div>
-            <div id="findings-list"></div>
-          </div>
-        </section>
-
-        <!-- Planner -->
-        <section class="view hidden" id="view-planner">
-          <div class="panel">
-            <h2 data-i18n="planner">Scan Planner</h2>
-            <p>Build a safe nmap plan (demo works offline).</p>
-            <div class="planner-options">
-              <label>Scan Profile:
-                <select id="scanProfile">
-                  <option value="safe">Safe (ICS-friendly)</option>
-                  <option value="quick">Quick Discovery</option>
-                  <option value="deep">Deep Audit</option>
-                </select>
-              </label>
-              <label>Max Targets:
-                <input id="maxTargets" type="number" value="5" min="1" max="25" />
-              </label>
-            </div>
-            <button id="planScanBtn" class="btn-primary">Plan safe scan</button>
-            <pre id="planOut" class="pre"></pre>
-          </div>
-        </section>
-
-        <!-- Reports -->
-        <section class="view hidden" id="view-reports">
-          <div class="panel">
-            <h2>Reports</h2>
-            <p>Generate a summary report from the current dataset.</p>
-            <button id="genReportBtn" class="btn-primary">Generate Executive Summary</button>
-            <div id="reportOut" class="report-container hidden"></div>
-          </div>
-        </section>
-
-        <!-- Settings -->
-        <section class="view hidden" id="view-settings">
-          <div class="panel">
-            <h2 data-i18n="settings">Settings</h2>
-            <p><strong>Demo Mode</strong> is <span id="demoState">ON</span> by default. Toggle "Use Live API" to fetch from <code>http://localhost:8000</code>.</p>
-            <p>Language: <span id="langState">EN</span> | Layout width: 1440px (no mobile).</p>
-            <hr/>
-            <h3>Session</h3>
-            <p>Logged in as: <strong id="sessionUser"></strong></p>
-            <button id="settingsLogout" class="btn-danger">Sign Out</button>
-          </div>
-        </section>
-      </main>
+  <section class="wrap part" id="devices">
+    <h2><span data-l="ar" lang="ar">قائمة الأجهزة</span><span data-l="en" lang="en">The list of devices</span></h2>
+    <div class="tools">
+      <label class="find"><span data-l="ar" lang="ar">ابحث بالاسم أو العنوان أو المنفذ</span><span data-l="en" lang="en">Search by name, address or port</span><input type="search" id="find" autocomplete="off" spellcheck="false"></label>
+      <p class="small" id="shown" aria-live="polite"></p>
+      <button type="button" class="btn" id="csv"><span data-l="ar" lang="ar">احفظ بصيغة CSV</span><span data-l="en" lang="en">Save as CSV</span></button>
     </div>
+    <table class="rows" id="device-table"></table>
+  </section>
 
-    <footer class="footer">
-      <small>FalconOT v2.0.0 &mdash; Built in Kuwait by <a href="https://github.com/SiteQ8" target="_blank">@SiteQ8</a> &mdash; Apache-2.0</small>
-    </footer>
+  <section class="wrap part" id="report">
+    <div class="headed">
+      <h2><span data-l="ar" lang="ar">الأجهزة ونقاط الضعف بحسب المستوى</span><span data-l="en" lang="en">Devices and weaknesses by level</span></h2>
+      <button type="button" class="btn" id="print"><span data-l="ar" lang="ar">اطبعها مع نقاط الضعف</span><span data-l="en" lang="en">Print it with the weaknesses</span></button>
+    </div>
+    <p class="on-paper" id="printed"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="By level"><table class="grid" id="by-level"></table></div>
+  </section>
+
+  <section class="wrap part halves" id="run">
+    <div>
+      <h2><span data-l="ar" lang="ar">مع أجهزتك أنت</span><span data-l="en" lang="en">With your own devices</span></h2>
+      <p class="lead">
+        <span data-l="ar" lang="ar">اكتب أجهزتك في <bdi><code>data/assets.json</code></bdi> ونقاط الضعف في <bdi><code>data/findings.json</code></bdi> ونطاقات عناوينك في <bdi><code>config.yaml</code></bdi> على شكل ملفات المثال بجانبها، ثم شغل الخدمة والصفحة على جهازك.</span>
+        <span data-l="en" lang="en">Write your devices in <code>data/assets.json</code>, what is weak in <code>data/findings.json</code> and your address ranges in <code>config.yaml</code>, each in the shape of the example beside it. Then start the service and the page on your own machine.</span>
+      </p>
+      <p class="lead">
+        <span data-l="ar" lang="ar">تجد الصفحة بعدها على <bdi>localhost:8080</bdi> وفيها خيار يقرأ أجهزتك، والخدمة ترفض أي خطة لعنوان خارج نطاقاتك.</span>
+        <span data-l="en" lang="en">The page is then on localhost:8080, with a box to tick for your own devices. The service refuses a plan for any address outside your ranges.</span>
+      </p>
+    </div>
+<pre dir="ltr">git clone https://github.com/SiteQ8/FalconOT.git
+cd FalconOT
+cp config/config.example.yaml config/config.yaml
+docker compose up --build</pre>
+  </section>
+
+  <section class="wrap part" id="limits">
+    <h2><span data-l="ar" lang="ar">ما لا يفعله</span><span data-l="en" lang="en">What it does not do</span></h2>
+    <ul class="plain">
+      <li><span data-l="ar" lang="ar">لا يكتشف الأجهزة، فالقائمة تملؤها أنت من مراجعة ميدانية أو من مراقبة سلبية لا ترسل شيئا إلى الشبكة.</span><span data-l="en" lang="en">It does not find devices. You fill the list, from a walk through the plant or from a monitor that only listens.</span></li>
+      <li><span data-l="ar" lang="ar">لا يرسل شيئا إلى شبكة المصنع، فالخطة نص مكتوب، وإذا سألت الخدمة عن عناوينك فالسؤال يذهب إلى Shodan.</span><span data-l="en" lang="en">It sends nothing to the plant. The plan is text, and when you ask the service about your addresses, the question goes to Shodan.</span></li>
+      <li><span data-l="ar" lang="ar">لا يحسب درجة الخطورة، بل يعرض الدرجة التي تكتبها أنت.</span><span data-l="en" lang="en">It does not work out how severe a weakness is. It shows the severity that you wrote.</span></li>
+      <li><span data-l="ar" lang="ar">ليس للخدمة تسجيل دخول، لذلك لا تجيب إلا على الجهاز الذي تعمل عليه.</span><span data-l="en" lang="en">The service has no sign in, so it answers only on the machine it runs on.</span></li>
+    </ul>
+  </section>
+</main>
+<noscript><p class="wrap lead">The page needs JavaScript to draw the plant. تحتاج الصفحة إلى JavaScript لترسم المصنع.</p></noscript>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><span data-l="ar" lang="ar">FalconOT من عمل علي العنزي برخصة Apache 2.0.</span><span data-l="en" lang="en">FalconOT is by Ali AlEnezi, under the Apache 2.0 licence.</span></p>
+    <p><a href="https://github.com/SiteQ8/FalconOT#readme"><span data-l="ar" lang="ar">الشيفرة على GitHub</span><span data-l="en" lang="en">Code on GitHub</span></a></p>
   </div>
-
-  <script src="./app.js" defer></script>
+</footer>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">FalconOT عمل مستقل لعلي العنزي ولا يمثل أي منشأة أو مصنع، والمحطة المعروضة وأجهزتها متخيلة، وهو يكتب خطة الفحص ولا يشغلها، فإذا شغلتها بنفسك فعلى شبكة تملكها أو معك إذن مكتوب بفحصها، وبعد أن توافق غرفة التحكم.</span><span data-l="en" lang="en" dir="ltr">FalconOT is independent work by Ali AlEnezi and represents no plant or vendor. The plant shown here and its devices are made up. The tool writes a scan plan and does not run it. Run it yourself only on a network you own or have written permission to test, and after the control room has agreed.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at="#board" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المحطة بمستوياتها</span><span data-l="en" lang="en" dir="ltr">The plant by level</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر جهازا فيظهر عنوانه ومنافذه وما يضعفه، والجهاز بلا لون لم تسجل عليه نقطة ضعف.</span><span data-l="en" lang="en" dir="ltr">Choose a device to see its address, its ports and what is weak on it. A device without colour has nothing written against it.</span></p></div>
+      <div class="sq-step" data-at="#weak" hidden><h2><span data-l="ar" lang="ar" dir="rtl">نقاط الضعف</span><span data-l="en" lang="en" dir="ltr">What is weak</span></h2><p><span data-l="ar" lang="ar" dir="rtl">كل نقطة ومعها ما العمل، ويمكنك أن تعرض درجة واحدة منها.</span><span data-l="en" lang="en" dir="ltr">Each weakness comes with what to do about it. You can show one severity at a time.</span></p></div>
+      <div class="sq-step" data-at="#plan" hidden><h2><span data-l="ar" lang="ar" dir="rtl">خطة الفحص</span><span data-l="en" lang="en" dir="ltr">The scan plan</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر الطريقة والمستويات فيكتب الأمر أمامك مع أقل وقت يحتاج إليه، ولا يشغله.</span><span data-l="en" lang="en" dir="ltr">Choose how and which levels, and the command is written with the least time it needs. Nothing runs it.</span></p></div>
+      <div class="sq-step" data-at="#devices" hidden><h2><span data-l="ar" lang="ar" dir="rtl">قائمة الأجهزة</span><span data-l="en" lang="en" dir="ltr">The list</span></h2><p><span data-l="ar" lang="ar" dir="rtl">ابحث في القائمة ورتبها، ثم احفظها ملفا يقرؤه Excel.</span><span data-l="en" lang="en" dir="ltr">Search and sort the list, then save it as a file that Excel opens.</span></p></div>
+      <div class="sq-step" data-at="#run" hidden><h2><span data-l="ar" lang="ar" dir="rtl">أجهزتك أنت</span><span data-l="en" lang="en" dir="ltr">Your own devices</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هكذا تضع قائمتك مكان المحطة المتخيلة، وتبقى كلها على جهازك.</span><span data-l="en" lang="en" dir="ltr">How to put your own list in place of the made up plant. It all stays on your machine.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="falconot-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>

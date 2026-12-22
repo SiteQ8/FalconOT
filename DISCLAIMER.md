@@ -1,6 +1,7 @@
 # Disclaimer
 
-FalconOT is provided **solely for authorized self-assessment** of assets that **you own or are explicitly permitted to test**.
-- Scans are restricted to **allow-listed** CIDRs/domains in `config/config.yaml`.
-- **Intrusive** scans are disabled by default and unsuitable for production ICS/OT.
-- The authors and contributors are **not liable** for misuse or damages.
+FalconOT is independent work by Ali AlEnezi and represents no plant, vendor or authority. The plant in the sample, its devices and its weaknesses are made up.
+
+FalconOT writes scan plans and does not run them. If you run one, do it only on a network that you own or have written permission to test, after the control room has agreed to the hour. Even a gentle scan can stop an industrial device.
+
+You are responsible for what you run and for what follows from it.

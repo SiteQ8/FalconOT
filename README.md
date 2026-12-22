@@ -1,176 +1,151 @@
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
+    <img src="docs/about/logo.svg" height="84" alt="FalconOT">
+  </picture>
+</p>
+<!-- /logo -->
+
 # FalconOT
 
-**IoT / ICS / OT self-security toolkit**, demo data embedded by default so the UI works out of the box.
+FalconOT puts the devices of a plant in one list, by their level in the Purdue model, and shows what is weak on each. It also writes a slow scan plan for somebody to read and approve. It never runs the scan, and it sends nothing to the plant.
 
-> **Ethics & Scope:** For **authorized self-assessment only**. Scans restricted to allow-listed assets you control. See [`DISCLAIMER.md`](DISCLAIMER.md).
+**[Open it with a made up plant](https://siteq8.github.io/FalconOT/)**, in English or Arabic.
 
----
+![The plant by level, with the devices that need attention in colour](docs/screenshots/plant.png)
 
-## Features
-
-- **Dashboard** with KPIs, severity distribution charts, and asset-type breakdown
-- **Network topology** visualization using the Purdue Model (L1, L3.5 + DMZ)
-- **Asset inventory** with search, sortable columns, and CSV export
-- **Findings engine** with Critical/High/Medium/Low severity levels
-- **Scan Planner** with ICS-safe profiles (Safe, Quick Discovery, Deep Audit)
-- **Executive reports** generated from current dataset
-- **Login gate** with demo credentials for instant evaluation
-- **Bilingual UI** (English / Arabic) with RTL support
-- **Protocol probes**: Modbus TCP, BACnet, MQTT
-- **Enrichment**: Shodan API integration for device fingerprinting
-- **Docker-ready**: Single `docker compose up` deployment
-
-## Demo
-
-The GUI ships with 25 OT/ICS/IoT assets and 18 findings, no API or backend required.
-
-**Demo credentials:**
-
-| Field    | Value              |
-| -------- | ------------------ |
-| Username | `FalconOT-Demo01`  |
-| Password | `FalconOT`         |
-
-Open `docs/index.html` in any modern browser or visit the GitHub Pages deployment.
-
-### Demo data
-
-In Demo Mode the dashboard shows hardcoded sample results that only show how the tool works. Every brand, domain and organisation in them is fictional.
-
-## Quick Start
-
-### Option 1: Static GUI (no backend)
+## Look at it on your machine
 
 ```bash
-# Clone and open
 git clone https://github.com/SiteQ8/FalconOT.git
 cd FalconOT
-python -m http.server 8080 -d docs
-# Open http://localhost:8080
+python3 -m http.server 8080 -d docs
 ```
 
-### Option 2: Full Stack (API + GUI)
+The page on http://localhost:8080 shows a district cooling plant with 24 devices and 17 weaknesses. All of it is made up. Its addresses are from 203.0.113.0/24, the range reserved for documentation, so a copied command reaches nobody.
+
+You can search and sort the list, save it as CSV, show one severity at a time, and print the counts by level with everything there is to fix.
+
+## Use it with your own devices
+
+1. Write your devices in `data/assets.json`:
+
+   ```json
+   [
+     {"id": "chiller-1", "name": "Chiller 1 controller", "ip": "203.0.113.40", "type": "PLC", "purdue": "L1", "ports": [502], "tags": ["OT"]}
+   ]
+   ```
+
+   `purdue` is one of `L0`, `L1`, `L2`, `L3` and `L3.5`.
+
+2. Write what is weak in `data/findings.json`:
+
+   ```json
+   [
+     {"asset_id": "chiller-1", "severity": "high", "title": "Any machine on the network can write to it over Modbus", "remediation": "Let only the two SCADA servers reach port 502."}
+   ]
+   ```
+
+   `severity` is `critical`, `high`, `medium` or `low`, and you set it yourself. For the Arabic page you can add `name_ar`, `title_ar` and `remediation_ar`.
+
+3. Copy `config/config.example.yaml` to `config/config.yaml` and put your own address ranges in it.
+
+4. Start the service and the page:
+
+   ```bash
+   docker compose up --build
+   ```
+
+   Then open http://localhost:8080 and tick the box that reads your own devices.
+
+Git ignores these three files, so your plant does not end up in a commit. Without Docker, install `requirements.txt` with Python 3.12, start the service from the root of the repository with `uvicorn api.main:app --host 127.0.0.1 --port 8000`, and serve `docs/` on port 8080 as above.
+
+## The scan plan
+
+The gentle plan for one device is this:
+
+```
+nmap -n -Pn -sT --max-parallelism 1 --max-retries 1 --scan-delay 150ms --top-ports 100 --host-timeout 60000ms 203.0.113.40
+```
+
+| Part | Why it is there |
+| --- | --- |
+| `-sT` | Every connection is finished. A half open one can hang an old device. |
+| `--max-parallelism 1`, `--max-retries 1` | One question at a time, repeated once at most. |
+| `--scan-delay 150ms` | A pause before the next question. |
+| `--top-ports 100` | The 100 TCP ports that nmap counts as most common. Most industrial ports are not among them. |
+| `--host-timeout` | Never shorter than three times all the pauses, because nmap drops a host that takes longer. |
+
+The second plan asks each service for its version, and it is only for the servers at level 3 and above. Scans have stopped controllers before, so include one only while what it runs is stopped, and tell the control room the hour.
+
+## The service
+
+| Request | Answer |
+| --- | --- |
+| `GET /api/assets` | Your devices, or the made up ones |
+| `GET /api/assets/findings` | What is weak on them |
+| `POST /api/scans` | A plan for `targets`. It refuses an address outside `config.yaml`, and version probes below level 3. |
+| `POST /api/shodan/search` | What Shodan already holds about your own `cidrs`, or about your `org_name`. It needs `SHODAN_API_KEY` in `.env`. |
+
+## What it does not do
+
+- It does not find devices. You fill the list, from a walk through the plant or from a monitor that only listens.
+- It does not work out how severe a weakness is.
+- The service has no sign in. Docker opens it to your own machine only, and it should stay that way.
+
+Run a plan only on a network that you own or have written permission to test. See [DISCLAIMER.md](DISCLAIMER.md).
+
+## Tests
 
 ```bash
-# Install Python dependencies
-pip install -r requirements.txt
-
-# Start the API
-cd api && uvicorn main:app --host 0.0.0.0 --port 8000 --reload
-
-# In the GUI, toggle "Use Live API" to connect
+python3 -m unittest
 ```
 
-### Option 3: Docker Compose
+They need the packages of `requirements.txt`, and nothing in them touches a network.
 
-```bash
-docker compose up --build
-# API: http://localhost:8000
-# GUI: http://localhost:8080
-```
+<!-- about -->
+## The author and the book
 
-## Project Layout
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-```
-FalconOT/
-├── docs/                          # Desktop Web GUI (GitHub Pages-ready)
-│   ├── index.html                 # Login + dashboard
-│   ├── styles.css                 # Styles (login, charts, layout)
-│   └── app.js                     # Application logic
-├── api/                           # FastAPI REST API
-│   ├── main.py
-│   ├── models.py
-│   ├── deps.py
-│   ├── routers/
-│   │   ├── assets.py
-│   │   ├── scans.py
-│   │   └── shodan.py
-│   └── workers/
-│       └── scheduler.py
-├── scanner/                       # Scanning & enrichment
-│   ├── nmap_runner.py
-│   ├── shodan_client.py
-│   ├── inventory.py
-│   └── probes/
-│       ├── modbus_probe.py
-│       ├── bacnet_probe.py
-│       └── mqtt_probe.py
-├── data/                          # Demo datasets
-│   ├── demo-assets.json
-│   └── demo-findings.json
-├── config/
-│   └── config.example.yaml
-├── .github/
-│   ├── workflows/
-│   │   ├── ci.yml                 # Build & lint
-│   │   └── security.yml           # CodeQL, Bandit, dependency review
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.md
-│   │   ├── feature_request.md
-│   │   └── security_vulnerability.md
-│   ├── PULL_REQUEST_TEMPLATE.md
-│   ├── dependabot.yml
-│   └── FUNDING.yml
-├── compose.yml
-├── Dockerfile.api
-├── Dockerfile.ui
-├── requirements.txt
-├── .env.example
-├── .gitignore
-├── CODEOWNERS
-├── LICENSE                        # Apache-2.0
-├── README.md
-├── CHANGELOG.md
-├── SECURITY.md
-├── CODE_OF_CONDUCT.md
-├── CONTRIBUTING.md
-├── SUPPORT.md
-└── DISCLAIMER.md
-```
+FalconOT is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-## Configuration
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When vendors change their advice on scanning controllers, the command that the tool writes is changed, and what the book says about active scans and passive monitoring is read against it. It adds:
 
-Copy the example config and customize:
+- A made up district cooling plant with 24 devices on the Purdue levels, for the exercise on taking stock (chapter 14, Critical Infrastructure and Operational Technology)
+- Asking Shodan about your own addresses, as a way to see what an attacker sees without touching the network (chapter 14, Critical Infrastructure and Operational Technology)
+- A gentle active scan written as one command: what each word changes, and why it is not aimed at a running controller (chapter 20, Offensive Security and Assurance)
 
-```bash
-cp config/config.example.yaml config/config.yaml
-cp .env.example .env
-```
+The [About page](https://siteq8.github.io/FalconOT/about/) shows where each of these lands in the book.
 
-Set your Shodan API key in `.env`:
+<br clear="both">
 
-```
-SHODAN_API_KEY=your_key_here
-```
+<div dir="rtl">
 
-## Security
+## عن الأداة والكتاب
 
-- **Vulnerability reporting**: See [SECURITY.md](SECURITY.md)
-- **Automated scanning**: CodeQL, Bandit SAST, dependency review via GitHub Actions
-- **Dependency updates**: Dependabot monitors pip, Docker, and GitHub Actions dependencies
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-## Contributing
+قائمة بأجهزة المصنع مرتبة بمستويات نموذج بيردو، تبين نقاط الضعف في كل جهاز، وتكتب لمن يؤمن الشبكات الصناعية خطة فحص بطيئة يراجعها قبل أن يشغلها.
 
-We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
-Quick summary:
-1. Fork → branch → PR
-2. Maintain desktop-only UI (1440px) and safe ICS/OT defaults
-3. Keep demo mode functional
-4. Fill out the PR template
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-## Support
+حين تتغير نصيحة المصنعين في فحص أجهزة التحكم يعدل الأمر الذي تكتبه الأداة، ثم يراجع عليه ما قاله الكتاب عن الفحص النشط والمراقبة السلبية.
 
-See [SUPPORT.md](SUPPORT.md) for how to get help.
+- سؤال Shodan عن عناوين المنشأة نفسها، مثالا على رؤية ما يراه المهاجم من غير لمس الشبكة (الفصل 2، التهديدات والمهاجمون)
+- محطة تبريد مركزية متخيلة فيها 24 جهازا موزعة على مستويات بيردو، يتدرب عليها القارئ في جرد الأجهزة (الفصل 12، أمن الأنظمة الصناعية وإنترنت الأشياء)
+- فحص نشط هادئ مكتوب بأمر واحد: ما الذي تغيره كل كلمة فيه، ولماذا لا يوجه إلى وحدة تحكم تعمل (الفصل 12، أمن الأنظمة الصناعية وإنترنت الأشياء)
 
-## Changelog
+في [صفحة عن الأداة](https://siteq8.github.io/FalconOT/about/ar/) موضع كل إضافة من فصول الكتاب.
 
-See [CHANGELOG.md](CHANGELOG.md) for version history.
+<br clear="both">
+
+</div>
+<!-- /about -->
 
 ## License
 
-[Apache-2.0](LICENSE), Copyright 2026 [SiteQ8](https://github.com/SiteQ8)
-
----
-
-Built in Kuwait by [@SiteQ8](https://github.com/SiteQ8)
+Apache 2.0, see [LICENSE](LICENSE).
