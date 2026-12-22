@@ -111,10 +111,10 @@ They need the packages of `requirements.txt`, and nothing in them touches a netw
 
 FalconOT is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When vendors change their advice on scanning controllers, the command that the tool writes is changed, and what the book says about active scans and passive monitoring is read against it. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When the makers of controllers change their advice on scanning them, the command the tool writes is revised, and so is what the book says about active scanning and passive monitoring. It adds:
 
-- A made up district cooling plant with 24 devices on the Purdue levels, for the exercise on taking stock (chapter 14, Critical Infrastructure and Operational Technology)
-- Asking Shodan about your own addresses, as a way to see what an attacker sees without touching the network (chapter 14, Critical Infrastructure and Operational Technology)
+- A made-up district cooling plant with 24 devices on the Purdue levels, for the exercise on taking stock (chapter 14, Critical Infrastructure and Operational Technology)
+- Asking Shodan about your own addresses, a check that never touches the network (chapter 14, Critical Infrastructure and Operational Technology)
 - A gentle active scan written as one command: what each word changes, and why it is not aimed at a running controller (chapter 20, Offensive Security and Assurance)
 
 The [About page](https://siteq8.github.io/FalconOT/about/) shows where each of these lands in the book.
@@ -127,15 +127,15 @@ The [About page](https://siteq8.github.io/FalconOT/about/) shows where each of t
 
 <a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-قائمة بأجهزة المصنع مرتبة بمستويات نموذج بيردو، تبين نقاط الضعف في كل جهاز، وتكتب لمن يؤمن الشبكات الصناعية خطة فحص بطيئة يراجعها قبل أن يشغلها.
+قائمة بأجهزة المصنع مرتبة على مستويات نموذج بيردو، تبين نقاط الضعف في كل جهاز، وتكتب لمن يؤمن الشبكات الصناعية خطة فحص بطيئة يراجعها قبل أن يشغلها.
 
 أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين تتغير نصيحة المصنعين في فحص أجهزة التحكم يعدل الأمر الذي تكتبه الأداة، ثم يراجع عليه ما قاله الكتاب عن الفحص النشط والمراقبة السلبية.
+إذا غير مصنعو أجهزة التحكم نصيحتهم في فحصها عدل الأمر الذي تكتبه الأداة، وعدل معه كلام الكتاب عن الفحص النشط والمراقبة السلبية.
 
-- سؤال Shodan عن عناوين المنشأة نفسها، مثالا على رؤية ما يراه المهاجم من غير لمس الشبكة (الفصل 2، التهديدات والمهاجمون)
+- سؤال Shodan عن عناوين المنشأة نفسها، وهو فحص لا يمس شبكتها (الفصل 2، التهديدات والمهاجمون)
 - محطة تبريد مركزية متخيلة فيها 24 جهازا موزعة على مستويات بيردو، يتدرب عليها القارئ في جرد الأجهزة (الفصل 12، أمن الأنظمة الصناعية وإنترنت الأشياء)
 - فحص نشط هادئ مكتوب بأمر واحد: ما الذي تغيره كل كلمة فيه، ولماذا لا يوجه إلى وحدة تحكم تعمل (الفصل 12، أمن الأنظمة الصناعية وإنترنت الأشياء)
 
