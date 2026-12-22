@@ -1,16 +1,17 @@
+# Copy this file to config.yaml and put your own ranges in it.
 org_name: "Your Company"
-language: "en"           # "en" or "ar"
-mode: "passive"          # passive | safe-active | intrusive (blocked by default)
+
+# Plans and Shodan questions about anything outside these lists are refused.
 allowlist:
   cidrs:
-    - "203.0.113.0/24"   # YOUR authorized ranges only
+    - "203.0.113.0/24"     # reserved for documentation, nobody uses it
   domains:
     - "example.com"
+
 shodan:
-  enabled: true
-  api_key: "${SHODAN_API_KEY}"
-  max_pages: 1
+  enabled: true            # the key itself goes in .env as SHODAN_API_KEY
+
 scanner:
-  nmap_top_ports: 100
-  host_timeout_ms: 8000
-  ics_safe_delays_ms: 150
+  top_ports: 100
+  delay_ms: 150            # the pause between two connections
+  host_timeout_ms: 60000   # made longer when the pauses do not fit in it

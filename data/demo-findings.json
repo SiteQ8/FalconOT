@@ -1,92 +1,19 @@
 [
-  {
-    "asset_id": "sensor-20",
-    "severity": "low",
-    "title": "Anonymous MQTT allowed",
-    "remediation": "Require auth and TLS for broker."
-  },
-  {
-    "asset_id": "plc-24",
-    "severity": "high",
-    "title": "Default credentials likely",
-    "remediation": "Rotate creds; enforce MFA on mgmt."
-  },
-  {
-    "asset_id": "robot-5",
-    "severity": "high",
-    "title": "SNMP v2c public",
-    "remediation": "Use SNMPv3 with strong auth/priv; change community strings."
-  },
-  {
-    "asset_id": "hmi-23",
-    "severity": "medium",
-    "title": "Default credentials likely",
-    "remediation": "Rotate creds; enforce MFA on mgmt."
-  },
-  {
-    "asset_id": "broker-15",
-    "severity": "medium",
-    "title": "Default credentials likely",
-    "remediation": "Rotate creds; enforce MFA on mgmt."
-  },
-  {
-    "asset_id": "gateway-13",
-    "severity": "high",
-    "title": "Default credentials likely",
-    "remediation": "Rotate creds; enforce MFA on mgmt."
-  },
-  {
-    "asset_id": "historian-22",
-    "severity": "medium",
-    "title": "Default credentials likely",
-    "remediation": "Rotate creds; enforce MFA on mgmt."
-  },
-  {
-    "asset_id": "sensor-20",
-    "severity": "low",
-    "title": "SNMP v2c public",
-    "remediation": "Use SNMPv3 with strong auth/priv; change community strings."
-  },
-  {
-    "asset_id": "sensor-20",
-    "severity": "medium",
-    "title": "Anonymous MQTT allowed",
-    "remediation": "Require auth and TLS for broker."
-  },
-  {
-    "asset_id": "hmi-7",
-    "severity": "low",
-    "title": "Legacy TLS",
-    "remediation": "Enforce TLS1.2+; disable weak ciphers."
-  },
-  {
-    "asset_id": "camera-4",
-    "severity": "medium",
-    "title": "Modbus TCP exposed",
-    "remediation": "Restrict to engineering subnet; firewall; consider jump host."
-  },
-  {
-    "asset_id": "plc-18",
-    "severity": "low",
-    "title": "Anonymous MQTT allowed",
-    "remediation": "Require auth and TLS for broker."
-  },
-  {
-    "asset_id": "historian-19",
-    "severity": "low",
-    "title": "SNMP v2c public",
-    "remediation": "Use SNMPv3 with strong auth/priv; change community strings."
-  },
-  {
-    "asset_id": "sensor-20",
-    "severity": "medium",
-    "title": "Legacy TLS",
-    "remediation": "Enforce TLS1.2+; disable weak ciphers."
-  },
-  {
-    "asset_id": "controller-3",
-    "severity": "low",
-    "title": "Default credentials likely",
-    "remediation": "Rotate creds; enforce MFA on mgmt."
-  }
+  {"asset_id": "relay", "severity": "critical", "title": "Telnet is on, with the password it was shipped with", "remediation": "Turn Telnet off and change the password at the next planned stop. Until then, block port 23 at the switch.", "title_ar": "خدمة Telnet تعمل بكلمة المرور التي جاء بها الجهاز", "remediation_ar": "أوقف Telnet وغير كلمة المرور في أول توقف مجدول، واحجب المنفذ 23 في محول الشبكة إلى ذلك الحين."},
+  {"asset_id": "jump-host", "severity": "critical", "title": "Remote access asks for a password only", "remediation": "Ask for a second factor, and let a vendor in only during the agreed hours.", "title_ar": "الدخول من خارج المحطة بكلمة مرور وحدها", "remediation_ar": "اطلب عاملا ثانيا، ولا تسمح بدخول المورد إلا في ساعات العمل المتفق عليها."},
+  {"asset_id": "chiller-1", "severity": "high", "title": "Any machine on the network can write to it over Modbus", "remediation": "Modbus does not ask who gives the order, so let only the two SCADA servers reach port 502.", "title_ar": "أي جهاز على الشبكة يستطيع أن يكتب إليها عبر Modbus", "remediation_ar": "لا يسأل Modbus عن هوية من يأمره، فلا تسمح بالوصول إلى المنفذ 502 إلا لخادمي SCADA."},
+  {"asset_id": "chiller-2", "severity": "high", "title": "Any machine on the network can write to it over Modbus", "remediation": "Modbus does not ask who gives the order, so let only the two SCADA servers reach port 502.", "title_ar": "أي جهاز على الشبكة يستطيع أن يكتب إليها عبر Modbus", "remediation_ar": "لا يسأل Modbus عن هوية من يأمره، فلا تسمح بالوصول إلى المنفذ 502 إلا لخادمي SCADA."},
+  {"asset_id": "pumps", "severity": "high", "title": "Its web page shows the set points with no sign in", "remediation": "Turn the page off, or let only the engineering station open it.", "title_ar": "صفحة الويب فيها تعرض قيم الضبط بلا تسجيل دخول", "remediation_ar": "أوقف الصفحة، أو لا تسمح بفتحها إلا من محطة المهندسين."},
+  {"asset_id": "chiller-panel", "severity": "high", "title": "VNC gives the screen to anyone who connects", "remediation": "Set a password, and let only the two operator stations connect.", "title_ar": "خدمة VNC تسلم الشاشة لأي متصل", "remediation_ar": "ضع لها كلمة مرور، ولا تسمح بالاتصال بها إلا من محطتي المشغلين."},
+  {"asset_id": "flow", "severity": "high", "title": "It takes readings from anyone who sends them", "remediation": "Give each sensor its own user name and refuse a sender that has none.", "title_ar": "تقبل القراءات من أي مرسل", "remediation_ar": "امنح كل مستشعر اسم مستخدم خاصا به، وارفض من يرسل بلا اسم."},
+  {"asset_id": "scada-b", "severity": "high", "title": "Its operating system gets no more updates", "remediation": "Let it run only the programs it needs, and plan its replacement.", "title_ar": "نظام تشغيله لم تعد تصدر له تحديثات", "remediation_ar": "لا تسمح فيه إلا بالبرامج التي يحتاج إليها، وضع خطة لاستبداله."},
+  {"asset_id": "eng-station", "severity": "high", "title": "Remote Desktop can be reached from the offices", "remediation": "Let it in through the jump host and from nowhere else.", "title_ar": "سطح المكتب البعيد فيها متاح من شبكة المكاتب", "remediation_ar": "لا تسمح بالوصول إليها إلا عبر خادم القفز."},
+  {"asset_id": "tower", "severity": "medium", "title": "Its program can be read without a password", "remediation": "Turn on the read protection of the controller and keep a copy of the program in the backup.", "title_ar": "برنامجها يقرأ بلا كلمة مرور", "remediation_ar": "شغل حماية القراءة فيها، واحتفظ بنسخة من البرنامج في النسخ الاحتياطي."},
+  {"asset_id": "building", "severity": "medium", "title": "BACnet answers machines outside the building network", "remediation": "Put a BACnet router between the two networks and pass only what SCADA reads.", "title_ar": "خدمة BACnet تجيب أجهزة من خارج شبكة المبنى", "remediation_ar": "ضع موجه BACnet بين الشبكتين، ولا تمرر إلا ما يقرؤه نظام SCADA."},
+  {"asset_id": "meters", "severity": "medium", "title": "SNMP answers to the community name public", "remediation": "Change the name, and move to SNMPv3 if the gateway supports it.", "title_ar": "خدمة SNMP تجيب من يسألها بالاسم public", "remediation_ar": "غير الاسم، وانتقل إلى SNMPv3 إذا كانت البوابة تدعمه."},
+  {"asset_id": "video", "severity": "medium", "title": "The recorder has had no update since 2021", "remediation": "Update it, and keep the cameras off the control network.", "title_ar": "لم يحدث المسجل منذ 2021", "remediation_ar": "حدثه، وأبق الكاميرات خارج شبكة التحكم."},
+  {"asset_id": "meter-broker", "severity": "medium", "title": "Port 1883 is still on beside 8883", "remediation": "Close 1883 when the last meter has moved to TLS.", "title_ar": "المنفذ 1883 ما زال يعمل إلى جانب 8883", "remediation_ar": "أغلق المنفذ 1883 بعد أن ينتقل آخر عداد إلى TLS."},
+  {"asset_id": "history-copy", "severity": "low", "title": "It still accepts TLS 1.0", "remediation": "Allow TLS 1.2 and later only.", "title_ar": "ما زالت تقبل TLS 1.0", "remediation_ar": "لا تقبل ما هو أقدم من TLS 1.2."},
+  {"asset_id": "op-1", "severity": "low", "title": "All shifts share one account", "remediation": "Agree with the shift leaders on how a shift is handed over, then give each operator an account.", "title_ar": "حساب واحد لكل المناوبات", "remediation_ar": "اتفق مع رؤساء المناوبات على طريقة التسليم، ثم امنح كل مشغل حسابا."},
+  {"asset_id": "vibration", "severity": "low", "title": "SSH accepts passwords", "remediation": "Accept keys only, and only from the engineering station.", "title_ar": "خدمة SSH تقبل كلمات المرور", "remediation_ar": "لا تقبل إلا المفاتيح، ولا تقبلها إلا من محطة المهندسين."}
 ]

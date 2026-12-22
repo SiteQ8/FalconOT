@@ -1,7 +1,5 @@
 fastapi==0.143.1
 uvicorn[standard]==0.30.6
 pydantic==2.9.2
+pyyaml==6.0.5
 shodan==1.31.0
-python-nmap==0.7.1
-pymodbus==3.7.3
-ipaddress; python_version<"3.3"
