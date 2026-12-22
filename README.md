@@ -11,7 +11,7 @@
 
 FalconOT puts the devices of a plant in one list, by their level in the Purdue model, and shows what is weak on each. It also writes a slow scan plan for somebody to read and approve. It never runs the scan, and it sends nothing to the plant.
 
-**[Open it with a made up plant](https://siteq8.github.io/FalconOT/)**, in English or Arabic.
+**[Open it with an invented plant](https://siteq8.github.io/FalconOT/)**, in English or Arabic.
 
 ![The plant by level, with the devices that need attention in colour](docs/screenshots/plant.png)
 
@@ -66,24 +66,25 @@ Git ignores these three files, so your plant does not end up in a commit. Withou
 The gentle plan for one device is this:
 
 ```
-nmap -n -Pn -sT --max-parallelism 1 --max-retries 1 --scan-delay 150ms --top-ports 100 --host-timeout 60000ms 203.0.113.40
+nmap -n -Pn -sT --max-hostgroup 1 --max-parallelism 1 --max-retries 1 --scan-delay 150ms --top-ports 100 --host-timeout 60000ms 203.0.113.40
 ```
 
 | Part | Why it is there |
 | --- | --- |
 | `-sT` | Every connection is finished. A half open one can hang an old device. |
+| `--max-hostgroup 1` | One device is finished before the next. nmap keeps the pause for each device alone, so in a group it would go on to the next one instead of waiting. |
 | `--max-parallelism 1`, `--max-retries 1` | One question at a time, repeated once at most. |
 | `--scan-delay 150ms` | A pause before the next question. |
 | `--top-ports 100` | The 100 TCP ports that nmap counts as most common. Most industrial ports are not among them. |
 | `--host-timeout` | Never shorter than three times all the pauses, because nmap drops a host that takes longer. |
 
-The second plan asks each service for its version, and it is only for the servers at level 3 and above. Scans have stopped controllers before, so include one only while what it runs is stopped, and tell the control room the hour.
+The second plan asks each service for its version, and it is only for the devices at level 3 and above. Scans have stopped controllers before, so include one only while what it runs is stopped, and tell the control room the hour.
 
 ## The service
 
 | Request | Answer |
 | --- | --- |
-| `GET /api/assets` | Your devices, or the made up ones |
+| `GET /api/assets` | Your devices, or the invented ones |
 | `GET /api/assets/findings` | What is weak on them |
 | `POST /api/scans` | A plan for `targets`. It refuses an address outside `config.yaml`, and version probes below level 3. |
 | `POST /api/shodan/search` | What Shodan already holds about your own `cidrs`, or about your `org_name`. It needs `SHODAN_API_KEY` in `.env`. |
@@ -92,7 +93,7 @@ The second plan asks each service for its version, and it is only for the server
 
 - It does not find devices. You fill the list, from a walk through the plant or from a monitor that only listens.
 - It does not work out how severe a weakness is.
-- The service has no sign in. Docker opens it to your own machine only, and it should stay that way.
+- The service asks nobody to sign in. Docker opens it to your own machine only, and it should stay that way.
 
 Run a plan only on a network that you own or have written permission to test. See [DISCLAIMER.md](DISCLAIMER.md).
 
@@ -113,7 +114,7 @@ FalconOT is by [Ali AlEnezi](https://3li.info), a senior security architect in K
 
 Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When the makers of controllers change their advice on scanning them, the command the tool writes is revised, and so is what the book says about active scanning and passive monitoring. It adds:
 
-- A made-up district cooling plant with 24 devices on the Purdue levels, for the exercise on taking stock (chapter 14, Critical Infrastructure and Operational Technology)
+- An invented district cooling plant with 24 devices on the Purdue levels, for the exercise on taking stock (chapter 14, Critical Infrastructure and Operational Technology)
 - Asking Shodan about your own addresses, a check that never touches the network (chapter 14, Critical Infrastructure and Operational Technology)
 - A gentle active scan written as one command: what each word changes, and why it is not aimed at a running controller (chapter 20, Offensive Security and Assurance)
 
@@ -133,7 +134,7 @@ The [About page](https://siteq8.github.io/FalconOT/about/) shows where each of t
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-إذا غير مصنعو أجهزة التحكم نصيحتهم في فحصها عدل الأمر الذي تكتبه الأداة، وعدل معه كلام الكتاب عن الفحص النشط والمراقبة السلبية.
+حين تتغير نصيحة مصنعي أجهزة التحكم في فحصها يعدل الأمر الذي تكتبه الأداة، ويعدل معه كلام الكتاب عن الفحص النشط والمراقبة السلبية.
 
 - سؤال Shodan عن عناوين المنشأة نفسها، وهو فحص لا يمس شبكتها (الفصل 2، التهديدات والمهاجمون)
 - محطة تبريد مركزية متخيلة فيها 24 جهازا موزعة على مستويات بيردو، يتدرب عليها القارئ في جرد الأجهزة (الفصل 12، أمن الأنظمة الصناعية وإنترنت الأشياء)

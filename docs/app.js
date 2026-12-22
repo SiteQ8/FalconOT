@@ -1,4 +1,4 @@
-// FalconOT in the browser: the plant by level, what is weak on it and the scan plan. It reads the made up plant of
+// FalconOT in the browser: the plant by level, what is weak on it and the scan plan. It reads the invented plant of
 // sample.js, or your own list from the service on this machine, and sends nothing anywhere else.
 (() => {
   'use strict';
@@ -15,39 +15,42 @@
     en: {
       level: { 'L3.5': 'Industrial DMZ', L3: 'Site operations', L2: 'Supervision', L1: 'Controllers', L0: 'Sensors and meters' },
       kind: { PLC: 'Controller', HMI: 'Operator screen', SCADA: 'SCADA server', Relay: 'Protection relay', Historian: 'History server', Recorder: 'Video recorder', Broker: 'Message broker' },
-      sev: { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low', none: 'Nothing found' },
+      sev: { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low', none: 'Nothing recorded' },
       lv: (l) => 'Level ' + l.slice(1),
-      and: ', ', all: 'All', address: 'Address', ports: 'Open ports', device: 'Device', kindOf: 'Kind', levelOf: 'Level', weak: 'Weakness', weakest: 'Worst weakness', grade: 'Severity', todo: 'What to do', devices: 'Devices',
-      clean: 'Nothing weak is written down for it.', none: 'No device matches that.',
+      and: ', ', all: 'All', address: 'Address', ports: 'Open ports', device: 'Device', kindOf: 'Kind', levelOf: 'Level', weak: 'Weakness', weakest: 'Worst weakness', grade: 'Severity', todo: 'What to do', devices: 'Devices', tags: 'Tags',
+      clean: 'No weakness is recorded for it.', none: 'No device matches that.',
       sample: (n) => `This plant is made up: a district cooling plant with ${n} devices. Its addresses are reserved for documentation, so a copied command reaches nobody.`,
-      mine: (n) => `Your own list, ${n} devices, read from the service on this machine.`,
-      down: 'The service on port 8000 did not answer, so this is still the made up plant.',
-      facts: (n, m, control) => `${n} ${n === 1 ? 'device' : 'devices'}, ${PORTS} ports on each. It takes at least ${m} ${m === 1 ? 'minute' : 'minutes'}.` + (control ? ' Include a controller only while what it runs is stopped.' : ''),
-      fast: (n) => `${n} ${n === 1 ? 'server' : 'servers'}, ${PORTS} ports on each. There is no pause in it, so keep it away from anything that controls.`,
+      mine: (n) => `This is your own list of ${count(n)}, read from the service on this machine.`,
+      down: 'The service on port 8000 did not answer, so this is still the invented plant.',
+      facts: (n, time, control) => `${count(n)}, ${PORTS} ports${n === 1 ? '' : ' on each'}. It takes at least ${time}.` + (control ? ' Include a controller only while what it runs is stopped.' : ''),
+      fast: (n) => `${count(n)}, ${PORTS} ports${n === 1 ? '' : ' on each'}. There is no pause in it, so keep it away from anything that controls.`,
+      time: (m, s) => [m && `${m} ${m === 1 ? 'minute' : 'minutes'}`, s && `${s} ${s === 1 ? 'second' : 'seconds'}`].filter(Boolean).join(' and '),
       choose: 'Choose at least one level.', copy: 'Copy the command', copied: 'Copied',
-      shown: (a, b) => `${a} of ${b} devices`,
+      shown: (a, b) => `${a} of ${count(b)}`,
       printed: (d) => `FalconOT, ${d}`,
-      total: 'All levels', sort: 'Sort by ', pick: 'Severity'
+      total: 'Total', sort: (w) => 'Sort by ' + w.toLowerCase(), pick: 'Severity', nav: 'Main', region: 'By level'
     },
     ar: {
       level: { 'L3.5': 'المنطقة المحايدة', L3: 'إدارة التشغيل', L2: 'الإشراف والتحكم', L1: 'وحدات التحكم', L0: 'المستشعرات والعدادات' },
       kind: { PLC: 'وحدة تحكم', HMI: 'واجهة مشغل', SCADA: 'خادم SCADA', Relay: 'مرحل حماية', Historian: 'خادم بيانات تاريخية', Recorder: 'مسجل كاميرات', Broker: 'وسيط رسائل', Server: 'خادم', Workstation: 'محطة عمل', Camera: 'كاميرا', Gateway: 'بوابة' },
       sev: { critical: 'حرجة', high: 'عالية', medium: 'متوسطة', low: 'منخفضة', none: 'لا شيء مسجل' },
       lv: (l) => 'المستوى ' + l.slice(1),
-      and: '، ', all: 'الكل', address: 'العنوان', ports: 'المنافذ', device: 'الجهاز', kindOf: 'النوع', levelOf: 'المستوى', weak: 'نقطة الضعف', weakest: 'أشد نقطة ضعف', grade: 'الخطورة', todo: 'ما العمل', devices: 'الأجهزة',
+      and: '، ', all: 'الكل', address: 'العنوان', ports: 'المنافذ', device: 'الجهاز', kindOf: 'النوع', levelOf: 'المستوى', weak: 'نقطة الضعف', weakest: 'أشد نقطة ضعف', grade: 'الخطورة', todo: 'ما العمل', devices: 'الأجهزة', tags: 'الوسوم',
       clean: 'لم تسجل عليه نقطة ضعف.', none: 'لا جهاز يطابق ما كتبته.',
       sample: (n) => `هذه محطة تبريد مركزية متخيلة فيها ${many(n, 'جهاز واحد', 'جهازان', 'أجهزة', 'جهازا', 'جهاز')}، وعناوينها محجوزة لأمثلة التوثيق، فلو نسخت الأمر وشغلته لم يصل إلى جهاز أحد.`,
       mine: (n) => `هذه قائمتك أنت وفيها ${many(n, 'جهاز واحد', 'جهازان', 'أجهزة', 'جهازا', 'جهاز')}، قرئت من الخدمة على هذا الجهاز.`,
       down: 'لم تجب الخدمة على المنفذ 8000، فالمعروض هنا ما زال المحطة المتخيلة.',
-      facts: (n, m, control) => `${many(n, 'جهاز واحد', 'جهازان', 'أجهزة', 'جهازا', 'جهاز')} ${each(n)} ${PORTS} منفذ، ولا يقل وقت الفحص عن ${many(m, 'دقيقة واحدة', 'دقيقتين', 'دقائق', 'دقيقة', 'دقيقة')}` + (control ? '، ولا تشمل وحدة تحكم إلا وما تديره متوقف.' : '.'),
-      fast: (n) => `${many(n, 'خادم واحد', 'خادمان', 'خوادم', 'خادما', 'خادم')} ${each(n)} ${PORTS} منفذ، ولا مهلة في هذا الفحص، فأبعده عن كل ما يتحكم في العملية.`,
+      facts: (n, time, control) => `يشمل الفحص ${over(n)}، ولا يقل وقته عن ${time}` + (control ? '، ولا تضف إليه وحدة تحكم إلا وما تديره متوقف.' : '.'),
+      fast: (n) => `يشمل الفحص ${over(n)}، ولا يتمهل بين سؤال وآخر، فأبعده عن كل ما يتحكم في العملية.`,
+      time: (m, s) => [m && many(m, 'دقيقة واحدة', 'دقيقتين', 'دقائق', 'دقيقة', 'دقيقة'), s && many(s, 'ثانية واحدة', 'ثانيتين', 'ثوان', 'ثانية', 'ثانية')].filter(Boolean).join(' و'),
       choose: 'اختر مستوى واحدا على الأقل.', copy: 'انسخ الأمر', copied: 'صار في الحافظة',
       shown: (a, b) => `المعروض ${a} من ${b}`,
-      printed: (d) => `FalconOT، ${d}`,
-      total: 'كل المستويات', sort: 'رتب بحسب ', pick: 'الخطورة'
+      printed: (d) => `<bdi>FalconOT</bdi>، ${d}`,
+      total: 'المجموع', sort: (w) => 'رتب بحسب ' + w, pick: 'الخطورة', nav: 'أقسام الصفحة', region: 'بحسب المستوى'
     }
   };
-  const each = (n) => (n === 1 ? 'فيه' : n === 2 ? 'في كل منهما' : 'في كل منها');
+  const count = (n) => `${n} ${n === 1 ? 'device' : 'devices'}`;
+  const over = (n) => `${many(n, 'جهازا واحدا', 'جهازين', 'أجهزة', 'جهازا', 'جهاز')} ويسأل${n === 1 ? 'ه' : n === 2 ? ' كلا منهما' : ' كلا منها'} عن ${PORTS} منفذ`;
   function many(n, one, two, few, lots, hundred) {
     const r = n % 100;
     if (n === 1) return one;
@@ -113,15 +116,15 @@
     const levels = LEVELS.filter((l) => state.levels.has(l) && (!versions || SERVERS.includes(l)));
     const hosts = state.assets.filter((a) => levels.includes(a.purdue)).map((a) => a.ip);
     const timeout = versions ? HOST_TIMEOUT : Math.max(HOST_TIMEOUT, 3 * PORTS * DELAY);
-    const how = versions ? '-sS -sV' : `-sT --max-parallelism 1 --max-retries 1 --scan-delay ${DELAY}ms`;
+    const how = versions ? '-sS -sV' : `-sT --max-hostgroup 1 --max-parallelism 1 --max-retries 1 --scan-delay ${DELAY}ms`;
     // an option stays on one line with its value
     const line = hosts.length ? `nmap -n -Pn ${how} --top-ports ${PORTS} --host-timeout ${timeout}ms ${hosts.join(' ')}` : '';
     $('command').innerHTML = line.replace(/--\S+ \w+|\S+/g, (w) => `<span>${esc(w)}</span>`);
     $('command').hidden = $('copy').hidden = !hosts.length;
     $('copy').textContent = t().copy;
-    const minutes = Math.ceil(hosts.length * PORTS * DELAY / 60000);
+    const least = Math.round(hosts.length * PORTS * DELAY / 1000);
     const control = levels.some((l) => !SERVERS.includes(l));
-    $('facts').textContent = !hosts.length ? t().choose : versions ? t().fast(hosts.length) : t().facts(hosts.length, minutes, control);
+    $('facts').textContent = !hosts.length ? t().choose : versions ? t().fast(hosts.length) : t().facts(hosts.length, t().time(Math.floor(least / 60), least % 60), control);
   }
 
   /* ---------- the list ---------- */
@@ -133,7 +136,7 @@
     const get = VALUE[state.sort];
     list.sort((a, b) => { const x = get(a), y = get(b); return state.turn * (typeof x === 'number' ? x - y : String(x).localeCompare(String(y), lang(), { numeric: true })); });
     $('shown').textContent = t().shown(list.length, state.assets.length);
-    $('device-table').innerHTML = '<thead><tr>' + COLS.map(([k, w]) => (k ? `<th scope="col" aria-sort="${k !== state.sort ? 'none' : state.turn > 0 ? 'ascending' : 'descending'}"><button type="button" data-sort="${k}" title="${t().sort}${t()[w]}">${t()[w]}</button></th>` : `<th scope="col">${t()[w]}</th>`)).join('') + '</tr></thead><tbody>' +
+    $('device-table').innerHTML = '<thead><tr>' + COLS.map(([k, w]) => (k ? `<th scope="col" aria-sort="${k !== state.sort ? 'none' : state.turn > 0 ? 'ascending' : 'descending'}"><button type="button" data-sort="${k}" title="${t().sort(t()[w])}">${t()[w]}</button></th>` : `<th scope="col">${t()[w]}</th>`)).join('') + '</tr></thead><tbody>' +
       (list.length ? list.map((a) => {
         const s = worst(a.id);
         return `<tr><td data-h="${t().device}"><b>${esc(word(a, 'name'))}</b></td><td data-h="${t().address}">${ltr(a.ip)}</td><td data-h="${t().kindOf}">${esc(kind(a))}</td><td data-h="${t().levelOf}">${esc(a.purdue.slice(1))}</td><td data-h="${t().ports}">${(a.ports || []).map((p) => ltr(port(p))).join(t().and)}</td><td data-h="${t().weakest}">${s === 'none' ? `<span class="soft">${t().sev.none}</span>` : `<span class="sev ${s}">${t().sev[s]}</span>`}</td></tr>`;
@@ -142,7 +145,7 @@
   function csv() {
     // a cell that starts like a formula gets a quote before it, so a spreadsheet reads it as text
     const cell = (v) => '"' + String(v ?? '').replace(/^[=+\-@\t]/, "'$&").replace(/"/g, '""') + '"';
-    const rows = [['Device', 'Address', 'Kind', 'Purdue level', 'Open ports', 'Tags', 'Worst weakness'], ...state.assets.map((a) => [word(a, 'name'), a.ip, a.type, a.purdue, (a.ports || []).join(' '), (a.tags || []).join(' '), worst(a.id)])];
+    const rows = [['device', 'address', 'kindOf', 'levelOf', 'ports', 'tags', 'weakest'].map((k) => t()[k]), ...state.assets.map((a) => [word(a, 'name'), a.ip, kind(a), a.purdue.slice(1), (a.ports || []).join(' '), (a.tags || []).join(' '), t().sev[worst(a.id)]])];
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
     link.download = 'falconot-devices.csv';
@@ -157,10 +160,12 @@
       return `<tr><th scope="row">${name}</th><td>${list.length}</td>` + RANK.map((s) => { const n = state.findings.filter((f) => ids.has(f.asset_id) && f.severity === s).length; return `<td class="${n ? '' : 'soft'}">${n}</td>`; }).join('') + '</tr>';
     };
     $('by-level').innerHTML = `<thead><tr><th scope="col">${t().levelOf}</th><th scope="col">${t().devices}</th>${RANK.map((s) => `<th scope="col">${t().sev[s]}</th>`).join('')}</tr></thead><tbody>` + LEVELS.map((l) => row(`${esc(l.slice(1))} <span>${t().level[l]}</span>`, state.assets.filter((a) => a.purdue === l))).join('') + `</tbody><tfoot>${row(t().total, state.assets)}</tfoot>`;
-    $('printed').textContent = t().printed(new Date().toLocaleDateString(lang() === 'ar' ? 'ar-KW-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
+    $('printed').innerHTML = t().printed(new Date().toLocaleDateString(lang() === 'ar' ? 'ar-KW-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
   }
 
   function draw() {
+    document.querySelector('.links').setAttribute('aria-label', t().nav);
+    document.querySelector('#report .scroll').setAttribute('aria-label', t().region);
     if (!state.assets.some((a) => a.id === state.at)) state.at = (state.assets.slice().sort((a, b) => rank(a.id) - rank(b.id))[0] || {}).id || '';
     board(); card(); note(); weak(); plan(); devices(); byLevel();
   }

@@ -33,7 +33,7 @@ html[lang='ar'] [data-l='en'], html[lang='en'] [data-l='ar'] { display: none !im
 h1, h2, h3, p, ul, dl, dd, pre, fieldset { margin: 0; }
 ul { padding: 0; list-style: none; }
 h1, h2, h3 { font-weight: 600; text-wrap: balance; }
-p { text-wrap: pretty; }
+p, li, td, small { text-wrap: pretty; }
 a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .28em; }
 button, input { font: inherit; color: inherit; }
 code { font-family: var(--mono); font-size: .9375em; }
@@ -69,7 +69,7 @@ html[lang='ar'] h1 { line-height: 1.45; letter-spacing: 0; }
 .level h2 span { color: var(--soft); font-weight: 400; font-size: .875rem; }
 .level ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .level li { display: grid; }
-.dev { min-height: 48px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); font-size: .9375rem; line-height: 1.35; text-align: start; cursor: pointer; }
+.dev { min-height: 48px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); font-size: .9375rem; line-height: 1.35; text-align: start; text-wrap: balance; cursor: pointer; }
 .dev b { font-weight: 400; }
 .dev.critical { border-color: var(--critical); background: var(--critical); color: var(--on-critical); }
 .dev.high { border-color: var(--high); background: var(--high); }
@@ -199,8 +199,9 @@ pre { padding: 16px 20px; border-radius: 6px; background: var(--deep); color: va
   #device-table td[colspan] { grid-column: 1 / -1; }
   .tools .btn, .tools .find { flex: 1 1 100%; }
   .grid { font-size: .9375rem; }
-  .grid th, .grid td, .grid thead th { padding-inline: 5px; font-size: .875rem; }
-  .grid tbody th span { display: none; }
+  .grid th, .grid td { padding-inline: 4px; font-size: .875rem; }
+  .grid thead th { font-size: .8125rem; }
+  .grid tbody th span { display: block; margin: 0; font-size: .8125rem; line-height: 1.45; }
 }
 @media print {
   body { background: none; font-size: 9.5pt; line-height: 1.5; }

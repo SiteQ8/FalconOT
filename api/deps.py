@@ -18,7 +18,7 @@ def load_config() -> dict:
 
 
 def load_data(name: str) -> list:
-    """Your own data/assets.json and data/findings.json, or the made up plant while they are not there."""
+    """Your own data/assets.json and data/findings.json, or the invented plant while they are not there."""
     path = DATA_DIR / f"{name}.json"
     if not path.exists():
         path = DATA_DIR / f"demo-{name}.json"

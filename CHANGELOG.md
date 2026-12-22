@@ -6,11 +6,12 @@
 - It reads your own `data/assets.json` and `data/findings.json` when they are there. Until now it only had the demo files.
 - The allow list in `config.yaml` is kept. A plan or a Shodan question about anything outside it is refused. It used to be written in the settings and read by nothing.
 - The gentle plan finishes its connections, opens one at a time and asks for no versions. Its pauses now fit in the time nmap gives a host. Before this, nmap would have dropped every host half way.
-- Version probes are only for servers at level 3 and above. The page no longer offers a plan with nmap scripts.
+- The gentle plan finishes one device before it starts the next. nmap keeps its pause for each device alone, so before this it went from one device to another with no pause, and took less time than the page said.
+- Version probes are only for devices at level 3 and above. The page no longer offers a plan with nmap scripts.
 - Three protocol probes that nothing used are gone, and `pymodbus` and `python-nmap` with them. The BACnet one always answered that it had found no device.
 - Only the page on localhost:8080 may call the service from a browser. It used to answer any site that was open.
-- The page opens on the plant, in English and Arabic, and works on a phone. The sign in it had was only a picture of one.
-- The sample is a made up district cooling plant in place of random devices.
+- The page opens on the plant, in English and Arabic, and works on a phone. The login form it had was only a picture of one.
+- The sample is an invented district cooling plant in place of random devices.
 - An About page, a notice on the first visit and a tour.
 
 ## 2.0.0, 8 March 2026

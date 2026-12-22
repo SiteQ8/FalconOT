@@ -9,6 +9,6 @@ Say what the weakness is, how to repeat it and which version it is in. You get a
 
 ## When you use it
 
-- The service has no sign in, and it holds the list of a plant's devices. Keep it on your own machine.
+- The service asks nobody to sign in, and it holds the list of a plant's devices. Keep it on your own machine.
 - Keep the Shodan key in `.env`, which git ignores.
 - Put only your own ranges in `config/config.yaml`.

@@ -1,4 +1,4 @@
-"""Puts the made up plant of data/demo-*.json into the page, as docs/sample.js. Run it after a change in either file."""
+"""Puts the invented plant of data/demo-*.json into the page, as docs/sample.js. Run it after a change in either file."""
 import json
 import pathlib
 

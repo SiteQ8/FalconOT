@@ -10,8 +10,8 @@ from ..deps import load_config, load_data
 
 router = APIRouter()
 
-# Version probes have stopped controllers, so they are kept for the servers of these levels.
-SERVER_LEVELS = ("L3", "L3.5")
+# Version probes have stopped controllers, so they are kept for the devices of these levels.
+VERSION_LEVELS = ("L3", "L3.5")
 
 
 class ScanReq(BaseModel):
@@ -28,10 +28,10 @@ def plan_scan(req: ScanReq):
     if stray:
         raise HTTPException(403, "Not in the allow list of config.yaml: " + ", ".join(stray))
     if not req.safe:
-        servers = {a["ip"] for a in load_data("assets") if a.get("purdue") in SERVER_LEVELS}
-        other = [t for t in req.targets if t not in servers]
+        above = {a["ip"] for a in load_data("assets") if a.get("purdue") in VERSION_LEVELS}
+        other = [t for t in req.targets if t not in above]
         if other:
-            raise HTTPException(403, "Version probes are for servers at level 3 and above: " + ", ".join(other))
+            raise HTTPException(403, "Version probes are only for devices at level 3 and above: " + ", ".join(other))
     scan = cfg.get("scanner") or {}
     ports = req.top_ports or scan.get("top_ports", 100)
     delay = scan.get("delay_ms", 150)

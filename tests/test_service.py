@@ -62,6 +62,7 @@ class Plan(unittest.TestCase):
         self.assertIn("-sT", words)
         self.assertNotIn("-sV", words)
         self.assertEqual(words[words.index("--max-parallelism") + 1], "1")
+        self.assertEqual(words[words.index("--max-hostgroup") + 1], "1")
         self.assertEqual(got["least_seconds"], 15)
 
     def test_the_pauses_fit_in_the_time_nmap_gives_a_host(self):

@@ -1,4 +1,4 @@
-# Both are open to this machine only: the service has no sign in.
+# Both are open to this machine only: the service asks nobody to sign in.
 services:
   api:
     build: { context: ., dockerfile: Dockerfile.api }

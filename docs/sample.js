@@ -371,7 +371,7 @@ window.SAMPLE = {
    "title": "Telnet is on, with the password it was shipped with",
    "remediation": "Turn Telnet off and change the password at the next planned stop. Until then, block port 23 at the switch.",
    "title_ar": "خدمة Telnet تعمل بكلمة المرور التي جاء بها الجهاز",
-   "remediation_ar": "أوقف Telnet وغير كلمة المرور في أول توقف مجدول، واحجب المنفذ 23 في محول الشبكة إلى ذلك الحين."
+   "remediation_ar": "أوقف Telnet وبدل كلمة المرور في أول توقف مجدول، واحجب المنفذ 23 في محول الشبكة إلى ذلك الحين."
   },
   {
    "asset_id": "jump-host",
@@ -400,9 +400,9 @@ window.SAMPLE = {
   {
    "asset_id": "pumps",
    "severity": "high",
-   "title": "Its web page shows the set points with no sign in",
+   "title": "Its web page shows the set points without asking for a password",
    "remediation": "Turn the page off, or let only the engineering station open it.",
-   "title_ar": "صفحة الويب فيها تعرض قيم الضبط بلا تسجيل دخول",
+   "title_ar": "صفحة الويب فيها تعرض قيم الضبط بلا كلمة مرور",
    "remediation_ar": "أوقف الصفحة، أو لا تسمح بفتحها إلا من محطة المهندسين."
   },
   {
@@ -410,7 +410,7 @@ window.SAMPLE = {
    "severity": "high",
    "title": "VNC gives the screen to anyone who connects",
    "remediation": "Set a password, and let only the two operator stations connect.",
-   "title_ar": "خدمة VNC تسلم الشاشة لأي متصل",
+   "title_ar": "خدمة VNC تسلم الشاشة لكل من يتصل",
    "remediation_ar": "ضع لها كلمة مرور، ولا تسمح بالاتصال بها إلا من محطتي المشغلين."
   },
   {
@@ -441,9 +441,9 @@ window.SAMPLE = {
    "asset_id": "tower",
    "severity": "medium",
    "title": "Its program can be read without a password",
-   "remediation": "Turn on the read protection of the controller and keep a copy of the program in the backup.",
-   "title_ar": "برنامجها يقرأ بلا كلمة مرور",
-   "remediation_ar": "شغل حماية القراءة فيها، واحتفظ بنسخة من البرنامج في النسخ الاحتياطي."
+   "remediation": "Turn on the read protection of the controller and keep a copy of the program on the backup server.",
+   "title_ar": "يقرأ أي متصل برنامجها بلا كلمة مرور",
+   "remediation_ar": "شغل حماية القراءة فيها، واحتفظ بنسخة من البرنامج في خادم النسخ الاحتياطي."
   },
   {
    "asset_id": "building",
@@ -459,22 +459,22 @@ window.SAMPLE = {
    "title": "SNMP answers to the community name public",
    "remediation": "Change the name, and move to SNMPv3 if the gateway supports it.",
    "title_ar": "خدمة SNMP تجيب من يسألها بالاسم public",
-   "remediation_ar": "غير الاسم، وانتقل إلى SNMPv3 إذا كانت البوابة تدعمه."
+   "remediation_ar": "بدل الاسم، وانتقل إلى SNMPv3 إذا كانت البوابة تدعمه."
   },
   {
    "asset_id": "video",
    "severity": "medium",
    "title": "The recorder has had no update since 2021",
    "remediation": "Update it, and keep the cameras off the control network.",
-   "title_ar": "لم يحدث المسجل منذ 2021",
-   "remediation_ar": "حدثه، وأبق الكاميرات خارج شبكة التحكم."
+   "title_ar": "آخر تحديث للمسجل في 2021",
+   "remediation_ar": "ثبت آخر تحديث له، وأبق الكاميرات خارج شبكة التحكم."
   },
   {
    "asset_id": "meter-broker",
    "severity": "medium",
-   "title": "Port 1883 is still on beside 8883",
+   "title": "Port 1883 is still open beside 8883",
    "remediation": "Close 1883 when the last meter has moved to TLS.",
-   "title_ar": "المنفذ 1883 ما زال يعمل إلى جانب 8883",
+   "title_ar": "المنفذ 1883 ما زال مفتوحا إلى جانب 8883",
    "remediation_ar": "أغلق المنفذ 1883 بعد أن ينتقل آخر عداد إلى TLS."
   },
   {
