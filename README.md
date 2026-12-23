@@ -1,19 +1,14 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="FalconOT">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> FalconOT
 
-# FalconOT
+<!-- film -->
+![Ten seconds of FalconOT: the protection relay of an invented cooling plant shows what is wrong and what to do, then the slow scan of the devices is written out with the least time it needs](docs/about/flow.gif)
 
-FalconOT puts the devices of a plant in one list, by their level in the Purdue model, and shows what is weak on each. It also writes a slow scan plan for somebody to read and approve. It never runs the scan, and it sends nothing to the plant.
+Know the devices of a plant, and where they are weak, before you send them a single packet.
 
-**[Open it with an invented plant](https://siteq8.github.io/FalconOT/)**, in English or Arabic.
+**[Open it](https://siteq8.github.io/FalconOT/)** | [How it works](https://siteq8.github.io/FalconOT/about/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
-![The plant by level, with the devices that need attention in colour](docs/screenshots/plant.png)
+FalconOT puts the devices of a plant in one list, by their level in the Purdue model, with what is weak on each and what to do about it. It also writes a slow scan plan for somebody to read and approve. It never runs the scan, and it sends nothing to the plant. The page speaks English and Arabic.
 
 ## Look at it on your machine
 
@@ -33,7 +28,15 @@ You can search and sort the list, save it as CSV, show one severity at a time, a
 
    ```json
    [
-     {"id": "chiller-1", "name": "Chiller 1 controller", "ip": "203.0.113.40", "type": "PLC", "purdue": "L1", "ports": [502], "tags": ["OT"]}
+     {
+       "id": "chiller-1",
+       "name": "Chiller 1 controller",
+       "ip": "203.0.113.40",
+       "type": "PLC",
+       "purdue": "L1",
+       "ports": [502],
+       "tags": ["OT"]
+     }
    ]
    ```
 
@@ -43,7 +46,12 @@ You can search and sort the list, save it as CSV, show one severity at a time, a
 
    ```json
    [
-     {"asset_id": "chiller-1", "severity": "high", "title": "Any machine on the network can write to it over Modbus", "remediation": "Let only the two SCADA servers reach port 502."}
+     {
+       "asset_id": "chiller-1",
+       "severity": "high",
+       "title": "Any machine on the network can write to it over Modbus",
+       "remediation": "Let only the two SCADA servers reach port 502."
+     }
    ]
    ```
 
@@ -65,13 +73,15 @@ Git ignores these three files, so your plant does not end up in a commit. Withou
 
 The gentle plan for one device is this:
 
-```
-nmap -n -Pn -sT --max-hostgroup 1 --max-parallelism 1 --max-retries 1 --scan-delay 150ms --top-ports 100 --host-timeout 60000ms 203.0.113.40
+```bash
+nmap -n -Pn -sT --max-hostgroup 1 --max-parallelism 1 \
+  --max-retries 1 --scan-delay 150ms --top-ports 100 \
+  --host-timeout 60000ms 203.0.113.40
 ```
 
 | Part | Why it is there |
 | --- | --- |
-| `-sT` | Every connection is finished. A half open one can hang an old device. |
+| `-sT` | Every connection is finished. A half-open one can hang an old device. |
 | `--max-hostgroup 1` | One device is finished before the next. nmap keeps the pause for each device alone, so in a group it would go on to the next one instead of waiting. |
 | `--max-parallelism 1`, `--max-retries 1` | One question at a time, repeated once at most. |
 | `--scan-delay 150ms` | A pause before the next question. |
@@ -106,41 +116,33 @@ python3 -m unittest
 They need the packages of `requirements.txt`, and nothing in them touches a network.
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-FalconOT is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+This cooling plant is an exercise in the chapter on operational technology of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), and the one on offensive security takes the command apart word by word. When a maker of controllers changes its advice on scanning them, I change the command here first.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When the makers of controllers change their advice on scanning them, the command the tool writes is revised, and so is what the book says about active scanning and passive monitoring. It adds:
-
-- An invented district cooling plant with 24 devices on the Purdue levels, for the exercise on taking stock (chapter 14, Critical Infrastructure and Operational Technology)
-- Asking Shodan about your own addresses, a check that never touches the network (chapter 14, Critical Infrastructure and Operational Technology)
-- A gentle active scan written as one command: what each word changes, and why it is not aimed at a running controller (chapter 20, Offensive Security and Assurance)
-
-The [About page](https://siteq8.github.io/FalconOT/about/) shows where each of these lands in the book.
+FalconOT is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+![عشر ثوان من FalconOT: يختار الزائر مرحل الحماية في محطة تبريد متخيلة فيعرف ما به وما العمل، ثم يكتب له الأمر الذي يفحص الأجهزة ببطء مع أقل وقت يحتاج إليه](docs/about/flow-ar.gif)
 
-قائمة بأجهزة المصنع مرتبة على مستويات نموذج بيردو، تبين نقاط الضعف في كل جهاز، وتكتب لمن يؤمن الشبكات الصناعية خطة فحص بطيئة يراجعها قبل أن يشغلها.
+اعرف أجهزة المصنع وأين ضعفها قبل أن ترسل إليها شيئا.
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+**[افتحها](https://siteq8.github.io/FalconOT/)** | [شرحها](https://siteq8.github.io/FalconOT/about/ar/)
+<!-- /film-ar -->
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-حين تتغير نصيحة مصنعي أجهزة التحكم في فحصها يعدل الأمر الذي تكتبه الأداة، ويعدل معه كلام الكتاب عن الفحص النشط والمراقبة السلبية.
+محطة التبريد هذه تمرين في فصل أمن الأنظمة الصناعية من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/)، وأمر الفحص فيه مشروح كلمة كلمة، وإذا غير مصنع نصيحته في فحص أجهزته عدلت الأمر هنا أولا.
 
-- سؤال Shodan عن عناوين المنشأة نفسها، وهو فحص لا يمس شبكتها (الفصل 2، التهديدات والمهاجمون)
-- محطة تبريد مركزية متخيلة فيها 24 جهازا موزعة على مستويات بيردو، يتدرب عليها القارئ في جرد الأجهزة (الفصل 12، أمن الأنظمة الصناعية وإنترنت الأشياء)
-- فحص نشط هادئ مكتوب بأمر واحد: ما الذي تغيره كل كلمة فيه، ولماذا لا يوجه إلى وحدة تحكم تعمل (الفصل 12، أمن الأنظمة الصناعية وإنترنت الأشياء)
-
-في [صفحة عن الأداة](https://siteq8.github.io/FalconOT/about/ar/) موضع كل إضافة من فصول الكتاب.
+&rlm;FalconOT من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 

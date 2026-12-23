@@ -1,82 +1,49 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>About FalconOT</title>
-<meta name="description" content="A list of a plant’s devices by Purdue level that shows what is weak on each. For the people who secure industrial networks it also writes a slow scan plan, to be read before anyone runs it.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>FalconOT | Where a plant is weak, before you scan it</title>
+<meta name="description" content="Know the devices of a plant, and where they are weak, before you send them a single packet.">
 <meta name="author" content="Ali AlEnezi">
 <link rel="canonical" href="https://siteq8.github.io/FalconOT/about/">
-<link rel="alternate" hreflang="en" href="https://siteq8.github.io/FalconOT/about/">
 <link rel="alternate" hreflang="ar" href="https://siteq8.github.io/FalconOT/about/ar/">
+<link rel="alternate" hreflang="en" href="https://siteq8.github.io/FalconOT/about/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About FalconOT">
-<meta property="og:description" content="A list of a plant’s devices by Purdue level that shows what is weak on each. For the people who secure industrial networks it also writes a slow scan plan, to be read before anyone runs it.">
+<meta property="og:title" content="FalconOT | Where a plant is weak, before you scan it">
+<meta property="og:description" content="Know the devices of a plant, and where they are weak, before you send them a single packet.">
 <meta property="og:url" content="https://siteq8.github.io/FalconOT/about/">
-<meta property="og:image" content="https://siteq8.github.io/FalconOT/about/share.jpg">
+<meta property="og:image" content="https://siteq8.github.io/FalconOT/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d2126">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
-<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="page.css">
+<script src="film.js" defer></script>
+<script src="copy.js" defer></script>
+<script src="falcon-scan.js" defer></script>
+<!-- /head -->
 </head>
-<body>
-<a class="skip" href="#main">Skip to the content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="../"><img src="mark.svg" width="44" height="44" alt=""><span>FalconOT</span></a>
-    <div class="ends">
-      <a class="lang" href="ar/" lang="ar" hreflang="ar">العربية</a>
-      <a class="open" href="../">Open the tool</a>
-    </div>
-  </div>
-</header>
-<main id="main">
-  <section class="head">
-    <div class="wrap">
-      <div class="say">
-        <h1>About <span class="name">FalconOT</span></h1>
-        <p class="lead">A list of a plant’s devices by Purdue level that shows what is weak on each. For the people who secure industrial networks it also writes a slow scan plan, to be read before anyone runs it.</p>
-        <p class="lead">Its information is used to update Ali AlEnezi’s textbook, Cybersecurity in the Gulf.</p>
-        <p class="actions"><a class="btn" href="https://cyberingulf.3li.info/">The book’s website</a> <a class="textlink" href="https://gulfcyber.3li.info/">His Arabic reference book</a></p>
-      </div>
-      <div class="stage">
-        <a class="screen" href="../" tabindex="-1" aria-hidden="true"><img src="shot-en.webp" width="1200" height="750" alt=""></a>
-        <a class="books" href="https://cyberingulf.3li.info/"><img src="books-en.webp" width="800" height="674" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
-      </div>
-    </div>
-  </section>
-  <section class="who" aria-labelledby="author">
-    <div class="wrap">
-      <div class="who-head">
-        <img class="who-face" src="author.webp" width="440" height="440" alt="Ali AlEnezi" loading="lazy">
-        <h2 id="author">Ali AlEnezi</h2>
-        <p>Senior security architect in Kuwait</p>
-        <p><a href="https://3li.info" rel="author" dir="ltr">3li.info</a></p>
-      </div>
-      <dl class="who-facts"><div><dt>Security architecture</dt><dd>Leads security architecture at one of the largest financial institutions in Kuwait.</dd></div><div><dt>Committees</dt><dd>Chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.</dd></div><div><dt>Board</dt><dd>A former board member of one of the largest information technology companies in Kuwait.</dd></div><div><dt>Education</dt><dd>Two master’s degrees from Kuwait University, in information technology and in library and information science.</dd></div><div><dt>Research</dt><dd><a href="https://www.researchgate.net/publication/384449388">Published papers on applying security controls in Kuwait.</a></dd></div><div><dt>Tools</dt><dd><a href="https://github.com/SiteQ8">Cybersecurity tools for the Arabian Gulf, with their code on GitHub.</a></dd></div></dl>
-    </div>
-  </section>
-  <section class="adds" aria-labelledby="adds">
-    <div class="wrap">
-      <div class="adds-head"><h2 id="adds">What the tool adds to the book</h2><p>When the makers of controllers change their advice on scanning them, the command the tool writes is revised, and so is what the book says about active scanning and passive monitoring.</p></div>
-      <div class="flow">
-      <p class="flow-h"><a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a></p>
-      <ul class="flow-adds"><li>An invented district cooling plant with 24 devices on the Purdue levels, for the exercise on taking stock</li><li>Asking Shodan about your own addresses, a check that never touches the network</li><li>A gentle active scan written as one command: what each word changes, and why it is not aimed at a running controller</li></ul>
-      <svg class="flow-lines" viewBox="0 0 100 23" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 3.83C48 3.83 52 13.5 100 13.5"/><path d="M0 11.50C48 11.50 52 13.5 100 13.5"/><path d="M0 19.17C48 19.17 52 19.5 100 19.5"/></svg>
-      <ol class="flow-toc n23"><li><span class="n">1</span> <span class="t">The Gulf as a Cyber Theatre</span></li><li><span class="n">2</span> <span class="t">Threat Actors and Landmark Incidents</span></li><li><span class="n">3</span> <span class="t">National Cybersecurity Governance</span></li><li><span class="n">4</span> <span class="t">Laws, Regulations, and Standards</span></li><li><span class="n">5</span> <span class="t">Principles of Security Engineering and Risk</span></li><li><span class="n">6</span> <span class="t">Identity, Access and National Digital Identity</span></li><li><span class="n">7</span> <span class="t">Cryptography and Trust Infrastructure</span></li><li><span class="n">8</span> <span class="t">Network and Cloud Security, Residency and Sovereignty</span></li><li><span class="n">9</span> <span class="t">Application Security and Open Banking</span></li><li><span class="n">10</span> <span class="t">Data Protection and Privacy Engineering</span></li><li><span class="n">11</span> <span class="t">Security Architecture in Practice</span></li><li><span class="n">12</span> <span class="t">Zero Trust Architecture</span></li><li><span class="n">13</span> <span class="t">Post Quantum Migration</span></li><li class="on"><span class="n">14</span> <span class="t">Critical Infrastructure and Operational Technology</span><ul class="own"><li>An invented district cooling plant with 24 devices on the Purdue levels, for the exercise on taking stock</li><li>Asking Shodan about your own addresses, a check that never touches the network</li></ul></li><li><span class="n">15</span> <span class="t">Telecommunications and Digital Infrastructure</span></li><li><span class="n">16</span> <span class="t">Healthcare Security</span></li><li><span class="n">17</span> <span class="t">Financial Services Security</span></li><li><span class="n">18</span> <span class="t">Government, Smart Cities and Digital Services</span></li><li><span class="n">19</span> <span class="t">Security Operations, Threat Intelligence and Incident Response</span></li><li class="on"><span class="n">20</span> <span class="t">Offensive Security and Assurance</span><ul class="own"><li>A gentle active scan written as one command: what each word changes, and why it is not aimed at a running controller</li></ul></li><li><span class="n">21</span> <span class="t">People, Culture and Workforce</span></li><li><span class="n">22</span> <span class="t">Emerging Technologies</span></li><li><span class="n">23</span> <span class="t">Cyber Resilience and National Strategy</span></li></ol>
-    </div>
-    </div>
-  </section>
+<body class="f-console">
+<a class="skip" href="#levels">Skip to the levels</a>
+<header class="bar"><div class="wrap"><a class="who" href="https://github.3li.info/">Tools by Ali AlEnezi</a><nav><a class="code" href="https://github.com/SiteQ8/FalconOT">Code</a><a href="ar/" lang="ar" hreflang="ar">العربية</a><a class="go" data-tool href="../">Open the tool</a></nav></div></header>
+<main>
+  <div class="hero wrap"><div><h1 dir="ltr">FalconOT</h1><p class="ask">A list of the devices of a plant on the Purdue levels and what is weak on each one. Then a slow scan that it writes down for you and never runs, because a fast one can stop a controller.</p></div><dl class="read"><div><dt>Devices</dt><dd>24</dd></div><div><dt>Critical</dt><dd>2</dd></div><div><dt>High</dt><dd>7</dd></div></dl><figure class="film"><video src="flow.mp4" poster="flow.jpg" data-phone="flow-phone" width="1600" height="1120" loop muted playsinline preload="metadata" aria-label="Ten seconds of FalconOT: the protection relay of an invented cooling plant shows what is wrong and what to do, then the slow scan of the devices is written out with the least time it needs"></video><button type="button" hidden></button><figcaption>An invented cooling plant. The protection relay is chosen and shows what is wrong with it. Then the controllers join the scan, and the command is written out with the time it needs.</figcaption></figure></div>
+  <section class="s wrap" id="levels"><h2>The invented plant, level by level</h2><p>Every mark is a device, in the colour of the worst weakness recorded on it. The levels go down from the zone that keeps the offices apart to the sensors.</p><ol class="deck"><li><p><b>Level 3.5</b> Industrial DMZ</p> <p class="marks" aria-hidden="true"><i class="critical"></i><i class="medium"></i><i class="low"></i><i class="none"></i></p> <p class="says">1 critical, 1 medium, 1 low, 1 nothing recorded</p></li><li><p><b>Level 3</b> Site operations</p> <p class="marks" aria-hidden="true"><i class="high"></i><i class="medium"></i><i class="none"></i><i class="none"></i><i class="none"></i></p> <p class="says">1 high, 1 medium, 3 nothing recorded</p></li><li><p><b>Level 2</b> Supervision</p> <p class="marks" aria-hidden="true"><i class="high"></i><i class="high"></i><i class="medium"></i><i class="low"></i><i class="none"></i><i class="none"></i></p> <p class="says">2 high, 1 medium, 1 low, 2 nothing recorded</p></li><li><p><b>Level 1</b> Controllers</p> <p class="marks" aria-hidden="true"><i class="critical"></i><i class="high"></i><i class="high"></i><i class="high"></i><i class="medium"></i><i class="none"></i></p> <p class="says">1 critical, 3 high, 1 medium, 1 nothing recorded</p></li><li><p><b>Level 0</b> Sensors and meters</p> <p class="marks" aria-hidden="true"><i class="high"></i><i class="medium"></i><i class="low"></i></p> <p class="says">1 high, 1 medium, 1 low</p></li></ol><ul class="legend" aria-hidden="true"><li><i class="critical"></i>critical</li><li><i class="high"></i>high</li><li><i class="medium"></i>medium</li><li><i class="low"></i>low</li><li><i class="none"></i>nothing recorded</li></ul></section>
+  <section class="s wrap two"><h2>One device of the list</h2><div><dl class="facts"><dt>Device</dt><dd>Protection relay</dd><dt>Level</dt><dd>1, with the controllers</dd><dt>Ports</dt><dd>23 Telnet, 102 S7/MMS</dd><dt>Weakness</dt><dd>Telnet is on, with the password it was shipped with</dd><dt>Severity</dt><dd><span class="sev critical">Critical</span></dd><dt>What to do</dt><dd>Turn Telnet off and change the password at the next planned stop. Until then, block port 23 at the switch.</dd></dl><p class="x3ae1f6">FalconOT puts this device at the top because its weakness is critical. You did not need a scan to learn this. You saw it on a walk through the plant and wrote it in the list.</p></div></section>
+  <section class="s wrap"><h2>If you still want to scan it</h2><p>Scans have stopped controllers before. So FalconOT writes a slow one, a single line of nmap that asks one question, waits 150 milliseconds and asks the next. That is 15 seconds for a device, at the very least.</p><p>Every cell here is one of the hundred ports. Run the plan to see its true speed.</p>
+    <div class="ports" role="img" aria-label="A hundred cells, one for each port the scan asks about"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="tap" role="group" aria-label="How to scan" hidden><button type="button" data-plan="gentle">Gentle</button><button type="button" data-plan="versions">With versions</button></div>
+    <p class="told" aria-live="polite" data-run="The relay was asked about {n} of 100 ports, and {s} seconds have passed." data-done="The relay was asked about 100 ports in 15 seconds. Now it is the turn of the next device." data-no="FalconOT does not write this plan for the relay. It asks every service for its version and does not pause, so it is only for level 3 and above.">The relay was asked about 100 ports in 15 seconds. Now it is the turn of the next device.</p><p>You run the line yourself, once the control room has agreed to the hour and what the relay protects is stopped.</p></section>
+  <section class="s wrap two"><h2>What each word of the command holds back</h2><div class="scroll"><table class="tab stack words"><thead><tr><th scope="col">nmap</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><code dir="ltr">-sT</code></th><td data-h="What it does">Finishes every connection it opens, because one left half-open can hang an old device</td></tr><tr><th scope="row"><code dir="ltr">--max-hostgroup 1</code></th><td data-h="What it does">Finishes one device before it starts the next</td></tr><tr><th scope="row"><code dir="ltr">--max-parallelism 1</code></th><td data-h="What it does">Asks one question at a time</td></tr><tr><th scope="row"><code dir="ltr">--scan-delay 150ms</code></th><td data-h="What it does">Waits before the next question</td></tr><tr><th scope="row"><code dir="ltr">--top-ports 100</code></th><td data-h="What it does">Stops at the 100 most common ports. Most industrial ones, such as 502 and 102, are not among them, and you add one only when the vendor of the device agrees</td></tr></tbody></table></div></section>
+  <section class="s wrap two"><h2>With your own devices</h2><div><p>Write your devices in <code dir="ltr">data/assets.json</code>, what is weak in <code dir="ltr">data/findings.json</code> and your address ranges in <code dir="ltr">config/config.yaml</code>. There is an example beside each. Then start the service and the page on your own machine.</p><div class="cmd has" data-done="Copied"><pre tabindex="0">git clone https://github.com/SiteQ8/FalconOT.git
+cd FalconOT
+cp config/config.example.yaml config/config.yaml
+docker compose up --build</pre><button type="button" hidden>Copy</button></div><p>The page is on <code dir="ltr">localhost:8080</code>, with a box to tick for your own list. Git ignores the three files, so your plant does not leave with the code.</p></div></section>
+  <section class="s wrap two"><h2>What it does not do</h2><ul class="limits"><li>It does not find devices. You fill the list, from a walk through the plant or from a monitor that only listens.</li><li>It does not judge how bad a weakness is. It shows the severity that you wrote.</li><li>It never runs the scan, and it sends nothing to the plant.</li><li>Its service has no sign-in, so open it on your own machine only.</li></ul></section>
+  <section class="s wrap two"><h2>In the book</h2><p>This cooling plant is an exercise in the chapter on operational technology of my textbook, <a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a>, and the one on offensive security takes the command apart word by word. When a maker of controllers changes its advice on scanning them, I change the command here first.</p></section>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <div><h2>Disclaimer</h2><p>FalconOT is independent work by Ali AlEnezi and represents no plant or vendor. The plant shown here and its devices are made up. The tool writes a scan plan and does not run it. Run it yourself only on a network you own or have written permission to test, and after the control room has agreed.</p></div>
-    <ul>
-      <li><a href="../">Home</a></li>
-      <li><a href="https://github.com/SiteQ8/FalconOT">Code on GitHub</a></li>
-      <li><a href="https://github.3li.info">All the tools</a></li>
-    </ul>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><div><p>FalconOT is the work of <a href="https://3li.info">Ali AlEnezi</a>, a senior security architect in Kuwait. It represents no plant and no vendor.</p><p>Run a plan only on a network that you own or have written permission to test.</p></div><ul><li><a href="https://github.com/SiteQ8/FalconOT">Code on GitHub</a></li><li><a href="https://github.3li.info/">My other tools</a></li></ul></div></footer>
 </body>
 </html>

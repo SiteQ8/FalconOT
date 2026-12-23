@@ -12,7 +12,9 @@
 - Only the page on localhost:8080 may call the service from a browser. It used to answer any site that was open.
 - The page opens on the plant, in English and Arabic, and works on a phone. The login form it had was only a picture of one.
 - The sample is an invented district cooling plant in place of random devices.
-- An About page, a notice on the first visit and a tour.
+- The page looks like an operator's screen: grey devices by level, and colour only where a weakness is recorded.
+- A page that explains the tool, in English and Arabic, with ten seconds of it in use. An arm in it turns at the true speed of the gentle plan.
+- A notice on the first visit and a tour.
 
 ## 2.0.0, 8 March 2026
 
